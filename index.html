@@ -104,23 +104,31 @@
 .wheel-title{margin:0;color:#fff3df;font-size:clamp(22px,3.2vw,32px);font-weight:700;text-shadow:0 2px 14px rgba(0,0,0,.55)}
 .wheel-sub{margin:6px 0 0;color:rgba(255,243,223,.82);font-size:12px;text-shadow:0 2px 12px rgba(0,0,0,.55)}
 .wheel-stage{width:min(1040px,100%);display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:26px;align-items:center;margin-top:10px}
-.wheel-holder{position:relative;width:min(88vw,440px);aspect-ratio:1/1;justify-self:center;display:grid;place-items:center}
-.wheel-holder .halo{position:absolute;width:min(80vw,470px);aspect-ratio:1/1;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(223,183,121,.30),rgba(120,70,30,.16) 48%,transparent 72%);filter:blur(30px)}
-#mWheel{width:100%;height:100%;display:block;transform:rotate(0deg);filter:drop-shadow(0 22px 34px rgba(0,0,0,.55))}
-.wheel-pointer{position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:32px;height:42px;z-index:3;
-  filter:drop-shadow(0 3px 10px rgba(0,0,0,.6)) drop-shadow(0 0 12px rgba(240,210,155,.6))}
-.wheel-hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:31%;aspect-ratio:1/1;border:0;border-radius:50%;
-  cursor:pointer;font-family:inherit;font-weight:700;color:#2a1a0e;font-size:clamp(14px,3.2vw,18px);display:grid;place-items:center;gap:2px;z-index:2;
-  background:radial-gradient(circle at 38% 30%,#fbe6bd 0%,#e0b878 38%,#a8712f 74%,#5d3a17 100%);
-  box-shadow:inset 0 2px 6px rgba(255,255,255,.5),inset 0 -10px 22px rgba(60,30,0,.5),0 12px 26px rgba(0,0,0,.5),0 0 26px rgba(223,183,121,.45);
-  transition:transform .25s,box-shadow .35s;line-height:1.15}
-.wheel-hub:hover{transform:translate(-50%,-50%) scale(1.04)}
-.wheel-hub:active{transform:translate(-50%,-50%) scale(.97)}
-.wheel-hub[disabled]{cursor:default;filter:saturate(.4) brightness(.8)}
-.wheel-hub small{display:block;font-size:10px;font-weight:600;opacity:.85}
-.wheel-hub.spinning{animation:mhub 1s ease-in-out infinite}
-@keyframes mhub{0%,100%{box-shadow:inset 0 2px 6px rgba(255,255,255,.5),0 0 26px rgba(223,183,121,.45)}50%{box-shadow:inset 0 2px 6px rgba(255,255,255,.5),0 0 46px rgba(240,210,155,.85)}}
+.wh{display:flex;flex-direction:column;align-items:center;gap:12px;padding:2px 0 0}
+.whw{position:relative;width:min(400px,86vw);aspect-ratio:1;margin:0 auto}
+.whd{width:100%;height:100%;border-radius:50%;position:relative;overflow:hidden;
+  transition:transform 4.2s cubic-bezier(.12,.7,.1,1);
+  filter:drop-shadow(0 18px 32px rgba(0,0,0,.55)) drop-shadow(0 0 28px rgba(223,183,121,.22))}
+.whd span{direction:ltr;unicode-bidi:plaintext;position:absolute;left:50%;top:50%;width:46%;transform-origin:0 50%;
+  text-align:right;font-size:12.5px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.35);
+  padding-right:14px;line-height:1.1;white-space:nowrap;display:flex;align-items:center;justify-content:flex-end;
+  height:32px;margin-top:-16px}
+.whd::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(58% 52% at 33% 22%,rgba(255,255,255,.22),rgba(255,255,255,.05) 46%,transparent 72%),
+             radial-gradient(100% 100% at 50% 50%,transparent 60%,rgba(0,0,0,.30) 100%)}
+.whp{position:absolute;top:-13px;left:50%;margin-left:-11px;width:22px;height:26px;z-index:3;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
+.whc{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;z-index:2;
+  display:grid;place-items:center;cursor:pointer;font-family:inherit;font-weight:700;font-size:15px;color:#2a1a0e;
+  background:radial-gradient(circle at 38% 30%,#fbe6bd,#dfb779 46%,#8a5a22 100%);border:0;
+  box-shadow:0 8px 20px rgba(0,0,0,.5),0 0 26px rgba(223,183,121,.4);transition:transform .25s, box-shadow .35s}
+.whc:hover{transform:scale(1.05)}
+.whc:active{transform:scale(.96)}
+.whc[disabled]{cursor:default;filter:saturate(.4) brightness(.8)}
+.whc.spinning{animation:mhub 1s ease-in-out infinite}
+@keyframes mhub{0%,100%{box-shadow:0 8px 20px rgba(0,0,0,.5),0 0 26px rgba(223,183,121,.4)}50%{box-shadow:0 8px 20px rgba(0,0,0,.5),0 0 46px rgba(240,210,155,.85)}}
+.whs{width:100%;max-width:340px;text-align:center;font-size:11.5px;font-weight:600;color:#d8c8b1}
+.whs b{color:#fbe6bd;font-weight:700}
 .wheel-panel{display:grid;gap:12px}
 .wcard{border-radius:20px;padding:16px 17px 18px;background:linear-gradient(160deg,rgba(42,29,18,.86),rgba(22,14,8,.92));
   box-shadow:inset 0 1px 0 rgba(255,239,213,.16),0 16px 34px rgba(0,0,0,.42)}
@@ -152,7 +160,9 @@
   background:radial-gradient(120% 90% at 50% 0%,rgba(223,183,121,.35),rgba(24,18,14,.97) 62%);box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 50px rgba(223,183,121,.3)}
 .wresult.on .wbox{transform:none}
 .wresult .kicker{font-size:11px;letter-spacing:1.3px;color:#f0cd96;font-weight:700}
-.wresult .prize{margin:10px 0 2px;font-size:clamp(24px,6.5vw,31px);font-weight:700;color:#fff3df;text-shadow:0 0 26px rgba(223,183,121,.5)}
+.wresult .sub{margin-top:4px;font-size:12.5px;color:#cbbba7}
+.wresult .close{margin-top:8px;width:100%;border:0;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;color:#cbbba7;padding:9px;border-radius:12px;background:transparent}
+.wresult .prize{margin:6px 0 2px;font-size:clamp(24px,6.5vw,31px);font-weight:700;color:#fff3df;text-shadow:0 0 26px rgba(223,183,121,.5)}
 .wresult .giftname{margin:6px 0 0;font-size:12px;color:#e4d6c1}
 .wresult .code{margin:16px auto 0;display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:14px;background:rgba(255,255,255,.1);font-family:Inter,monospace;font-size:16px;font-weight:700;letter-spacing:2px;color:#fbe6bd;direction:ltr}
 .wresult .code button{border:0;background:transparent;cursor:pointer;color:#f0cd96;font-family:inherit;font-size:11px;font-weight:700}
@@ -189,11 +199,13 @@
     <section class="wheel-page" id="wheelPage" aria-label="عجلة الحظ" hidden>
       <div class="wheel-head"><h1 class="wheel-title">عجلة الحظ</h1><p class="wheel-sub">اعزم ٣ أصحاب — كل ٣ يسجلوا من لينكك تاخد لفة.</p></div>
       <div class="wheel-stage">
-        <div class="wheel-holder">
-          <div class="halo" aria-hidden="true"></div>
-          <svg class="wheel-pointer" viewBox="0 0 34 44" aria-hidden="true"><defs><linearGradient id="mpt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7e6"/><stop offset=".55" stop-color="#f0cd96"/><stop offset="1" stop-color="#c08a3e"/></linearGradient></defs><path d="M17 42 L3 12 Q3 3 12 3 L22 3 Q31 3 31 12 Z" fill="url(#mpt)"/></svg>
-          <svg id="mWheel" viewBox="0 0 400 400" role="img" aria-label="عجلة الحظ"></svg>
-          <button class="wheel-hub" id="mSpin" type="button"><span>لف</span><small id="mHubNote">العجلة</small></button>
+        <div class="wh">
+          <div class="whw">
+            <svg class="whp" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 26L1 6a11 11 0 1 1 20 0z" fill="#dfb779"/></svg>
+            <div class="whd" id="mWhd"></div>
+            <button class="whc" id="mSpin" type="button">لف</button>
+          </div>
+          <div class="whs" id="mWhs">سجّل الأول عشان تلف</div>
         </div>
         <div class="wheel-panel">
           <div class="wcard whide" id="mAuth">
@@ -225,12 +237,14 @@
     </section>
     <div class="wresult" id="mResult" role="dialog" aria-modal="true" aria-label="نتيجة العجلة">
       <div class="wbox">
-        <div class="kicker">مبروك</div>
+        <div class="kicker">مبروك!</div>
+        <div class="sub">كسبت</div>
         <div class="prize" id="mPrize">خصم ١٠٪</div>
         <p class="giftname whide" id="mGift"></p>
-        <div class="code"><span id="mCode">MZXXXXXX</span><button type="button" id="mCodeCopy">نسخ</button></div>
+        <div class="code" id="mCodeWrap"><span id="mCode">MZXXXXXX</span><button type="button" id="mCodeCopy">نسخ</button></div>
         <p class="note" id="mRNote">الكود بيتحسب في السلة.</p>
-        <button class="ok" type="button" id="mOk">تمام</button>
+        <button class="ok" type="button" id="mOk">استخدم الآن</button>
+        <button class="close" type="button" id="mClose">إغلاق</button>
       </div>
     </div>
     <nav class="bottom-nav" aria-label="التنقل">
@@ -311,11 +325,11 @@ renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if
   const LS_SESS = 'mahfazty-wheel';
   const LS_COUP = 'mahfazty-wheel-coupon';
   const PRIZES = [
-    { id:'p10',  label:'خصم ١٠٪',    c1:'#f7dfae', c2:'#dfb779', ink:'#2a1a0e' },
-    { id:'p50',  label:'خصم ٥٠٪',    c1:'#9c6334', c2:'#6b3b22', ink:'#fff3df' },
-    { id:'p80',  label:'خصم ٨٠٪',    c1:'#5a3520', c2:'#33200f', ink:'#fff3df' },
-    { id:'p100', label:'خصم ١٠٠٪',   c1:'#fbf7f0', c2:'#e6dac6', ink:'#2a1a0e' },
-    { id:'gift', label:'منتج مجاني', c1:'#b07a2c', c2:'#6d4210', ink:'#fff7e6' }
+    { id:'p10',  label:'خصم ١٠٪',    c:'#f6f0e7', ink:'#2a1a0e' },
+    { id:'p50',  label:'خصم ٥٠٪',    c:'#6b3b22', ink:'#fff3df' },
+    { id:'p80',  label:'خصم ٨٠٪',    c:'#3a2318', ink:'#fff3df' },
+    { id:'p100', label:'خصم ١٠٠٪',   c:'#dfb779', ink:'#2a1a0e' },
+    { id:'gift', label:'منتج مجاني', c:'#8a4a1e', ink:'#fff7e6' }
   ];
   const SEG = 360 / PRIZES.length, CX = 200, CY = 200, R = 196;
   const $ = s => document.querySelector(s);
@@ -347,22 +361,12 @@ renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if
   }
 
   /* ---------- رسم العجلة ---------- */
-  function pt(a, r){ const rad = a * Math.PI / 180; return [CX + r * Math.sin(rad), CY - r * Math.cos(rad)]; }
-  function wedge(a0, a1){
-    const [x0,y0] = pt(a0, R), [x1,y1] = pt(a1, R), large = (a1 - a0) > 180 ? 1 : 0;
-    return 'M' + CX + ' ' + CY + ' L' + x0.toFixed(2) + ' ' + y0.toFixed(2) +
-           ' A' + R + ' ' + R + ' 0 ' + large + ' 1 ' + x1.toFixed(2) + ' ' + y1.toFixed(2) + ' Z';
-  }
   function drawWheel(){
-    let defs = '', body = '';
-    PRIZES.forEach((p, i) => {
-      const a0 = i * SEG, mid = a0 + SEG / 2;
-      defs += '<linearGradient id="mg' + i + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + p.c1 + '"/><stop offset="1" stop-color="' + p.c2 + '"/></linearGradient>';
-      body += '<path d="' + wedge(a0, a0 + SEG) + '" fill="url(#mg' + i + ')"/>';
-      body += '<g transform="rotate(' + mid.toFixed(2) + ' ' + CX + ' ' + CY + ')"><text x="' + CX + '" y="' + (CY - R * 0.60).toFixed(1) + '" text-anchor="middle" font-family="Noto Sans Arabic, Tahoma, sans-serif" font-weight="700" font-size="16" fill="' + p.ink + '">' + p.label + '</text></g>';
-    });
-    defs += '<radialGradient id="mgloss" cx=".34" cy=".18" r=".92"><stop offset="0" stop-color="#ffffff" stop-opacity=".30"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".05"/><stop offset="1" stop-color="#000000" stop-opacity=".28"/></radialGradient>';
-    $('#mWheel').innerHTML = '<defs>' + defs + '</defs>' + body + '<circle cx="' + CX + '" cy="' + CY + '" r="' + R + '" fill="url(#mgloss)" pointer-events="none"/>';
+    const disc = $('#mWhd');
+    const fills = PRIZES.map((p,i)=> p.c + ' ' + (i*SEG) + 'deg ' + ((i+1)*SEG) + 'deg').join(',');
+    const labels = PRIZES.map((p,i)=> '<span style="transform:rotate(' + (i*SEG + SEG/2 - 90) + 'deg);color:' + p.ink + '">' + p.label + '</span>').join('');
+    disc.style.background = 'conic-gradient(' + fills + ')';
+    disc.innerHTML = labels;
   }
 
   /* ---------- الحالة ---------- */
@@ -378,7 +382,7 @@ renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if
     $('#mInv').value = location.origin + location.pathname + '?inv=' + s.code + '&w=1';
     const hub = $('#mSpin');
     hub.disabled = left <= 0;
-    $('#mHubNote').textContent = left > 0 ? (left + ' لفة') : 'مفيش لفات';
+    $('#mWhs').innerHTML = left > 0 ? ('عندك <b>' + left + '</b> ' + (left===1?'لفة':'لفات') + ' — اضغط على النص في نص العجلة') : 'مفيش لفات — اعزم ٣ أصحاب تاخد لفة';
     const wins = s.wins || [];
     $('#mWinsList').innerHTML = wins.length
       ? wins.map(w => '<li><span>' + w.label + '</span><span class="code">' + (w.coupon || '') + '</span><button type="button" data-mcopy="' + (w.coupon || '') + '">نسخ</button></li>').join('')
@@ -389,7 +393,7 @@ renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if
     $('#mAuth').classList.remove('whide');
     ['#mSpins','#mInvite','#mWins'].forEach(x => $(x).classList.add('whide'));
     $('#mSpin').disabled = true;
-    $('#mHubNote').textContent = 'سجل الأول';
+    $('#mWhs').textContent = 'سجّل الأول عشان تلف';
   }
 
   async function load(){
@@ -413,18 +417,12 @@ renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if
 
   /* ---------- الدوران ---------- */
   function animateTo(idx){
-    return new Promise(resolve => {
-      const center = idx * SEG + SEG / 2;
-      const jitter = (Math.random() * 2 - 1) * (SEG * 0.28);
-      const cur = ((rotation % 360) + 360) % 360;
-      const delta = (((-center + jitter) - cur) % 360 + 360) % 360;
-      rotation += 360 * 5 + delta;
-      const w = $('#mWheel');
-      w.style.transition = 'transform 4.6s cubic-bezier(.12,.72,.05,1)';
-      w.style.transform = 'rotate(' + rotation.toFixed(2) + 'deg)';
-      setTimeout(resolve, 4780);
-    });
+    const target = 360*6 + (360 - (idx*SEG + SEG/2));
+    rotation = target;
+    $('#mWhd').style.transform = 'rotate(' + target + 'deg)';
+    return new Promise(r => setTimeout(r, 4300));
   }
+
   async function spin(){
     if (busy) return;
     if (!sess || !sess.token){ needAuth(); return; }
@@ -451,6 +449,7 @@ renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if
   function result(r){
     $('#mPrize').textContent = r.label || '';
     $('#mGift').classList.toggle('whide', r.prize !== 'gift');
+    $('#mCodeWrap').classList.toggle('whide', r.prize === 'gift');
     if (r.prize === 'gift') $('#mGift').textContent = r.gift ? ('الهدية: ' + r.gift) : '';
     $('#mCode').textContent = r.coupon || '';
     $('#mCodeCopy').onclick = () => copy(r.coupon || '', 'اتنسخ الكود');
@@ -479,7 +478,8 @@ renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if
   drawWheel();
   $('#mSpin').onclick = spin;
   $('#mCopy').onclick = () => copy($('#mInv').value, 'اتنسخ لينك الدعوة');
-  $('#mOk').onclick = () => $('#mResult').classList.remove('on');
+  $('#mOk').onclick = () => { $('#mResult').classList.remove('on'); document.querySelector('.nav-btn[data-page="cart"]').click(); };
+  $('#mClose').onclick = () => $('#mResult').classList.remove('on');
   $('#mResult').onclick = e => { if (e.target.id === 'mResult') $('#mResult').classList.remove('on'); };
   $('#mForm').onsubmit = async e => {
     e.preventDefault();
