@@ -94,6 +94,75 @@
 .toast{bottom:76px;font-size:11px;max-width:92vw;white-space:normal;text-align:center;width:max-content}
 }
 @media(max-width:380px){.product-chip{width:100%}.chip-name{font-size:7px}.chip-price{font-size:8px}.wallet-view{height:calc(100% - 27px)}.gallery{inset-left:2%;inset-right:2%}.details{padding-left:17px;padding-right:17px}}
+/* ===== عجلة الحظ ===== */
+.wheel-page{position:absolute;inset:0;z-index:4;overflow:auto;overscroll-behavior:contain;background-color:#24190f;
+  background-image:linear-gradient(180deg,rgba(22,12,6,.16),rgba(16,10,6,.34)),url('./workshop-wood.jpg');
+  background-size:100% 100%,100% 100%;background-repeat:no-repeat;background-position:center,center top;
+  padding:max(18px,env(safe-area-inset-top)) 20px 108px;display:flex;flex-direction:column;align-items:center}
+.wheel-page[hidden]{display:none}
+.wheel-head{width:min(1040px,100%)}
+.wheel-title{margin:0;color:#fff3df;font-size:clamp(22px,3.2vw,32px);font-weight:700;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.wheel-sub{margin:6px 0 0;color:rgba(255,243,223,.82);font-size:12px;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.wheel-stage{width:min(1040px,100%);display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:26px;align-items:center;margin-top:10px}
+.wheel-holder{position:relative;width:min(88vw,440px);aspect-ratio:1/1;justify-self:center;display:grid;place-items:center}
+.wheel-holder .halo{position:absolute;width:min(80vw,470px);aspect-ratio:1/1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(223,183,121,.30),rgba(120,70,30,.16) 48%,transparent 72%);filter:blur(30px)}
+#mWheel{width:100%;height:100%;display:block;transform:rotate(0deg);filter:drop-shadow(0 22px 34px rgba(0,0,0,.55))}
+.wheel-pointer{position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:32px;height:42px;z-index:3;
+  filter:drop-shadow(0 3px 10px rgba(0,0,0,.6)) drop-shadow(0 0 12px rgba(240,210,155,.6))}
+.wheel-hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:31%;aspect-ratio:1/1;border:0;border-radius:50%;
+  cursor:pointer;font-family:inherit;font-weight:700;color:#2a1a0e;font-size:clamp(14px,3.2vw,18px);display:grid;place-items:center;gap:2px;z-index:2;
+  background:radial-gradient(circle at 38% 30%,#fbe6bd 0%,#e0b878 38%,#a8712f 74%,#5d3a17 100%);
+  box-shadow:inset 0 2px 6px rgba(255,255,255,.5),inset 0 -10px 22px rgba(60,30,0,.5),0 12px 26px rgba(0,0,0,.5),0 0 26px rgba(223,183,121,.45);
+  transition:transform .25s,box-shadow .35s;line-height:1.15}
+.wheel-hub:hover{transform:translate(-50%,-50%) scale(1.04)}
+.wheel-hub:active{transform:translate(-50%,-50%) scale(.97)}
+.wheel-hub[disabled]{cursor:default;filter:saturate(.4) brightness(.8)}
+.wheel-hub small{display:block;font-size:10px;font-weight:600;opacity:.85}
+.wheel-hub.spinning{animation:mhub 1s ease-in-out infinite}
+@keyframes mhub{0%,100%{box-shadow:inset 0 2px 6px rgba(255,255,255,.5),0 0 26px rgba(223,183,121,.45)}50%{box-shadow:inset 0 2px 6px rgba(255,255,255,.5),0 0 46px rgba(240,210,155,.85)}}
+.wheel-panel{display:grid;gap:12px}
+.wcard{border-radius:20px;padding:16px 17px 18px;background:linear-gradient(160deg,rgba(42,29,18,.86),rgba(22,14,8,.92));
+  box-shadow:inset 0 1px 0 rgba(255,239,213,.16),0 16px 34px rgba(0,0,0,.42)}
+.wcard h2{margin:0 0 4px;font-size:13.5px;font-weight:700;color:#fff3df}
+.wcard p{margin:0;font-size:11.5px;line-height:1.8;color:#cbbba7}
+.wspins{display:flex;align-items:baseline;gap:9px;margin-top:10px}
+.wspins b{font-size:32px;font-weight:700;color:#fbe6bd;line-height:1;text-shadow:0 0 18px rgba(223,183,121,.55)}
+.wspins span{font-size:11px;color:#cbbba7}
+.wbar{position:relative;height:6px;border-radius:99px;margin-top:12px;overflow:hidden;background:rgba(255,255,255,.1)}
+.wbar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#c08a3e,#fbe6bd);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.wnote{margin-top:8px;font-size:11px;color:#b9a993}
+.winvite{display:flex;gap:7px;margin-top:10px}
+.winvite input{flex:1 1 auto;min-width:0;border:0;font-family:inherit;font-size:11px;font-weight:600;color:#fff3df;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.08);direction:ltr;text-align:left}
+.winvite button{flex:0 0 auto;border:0;cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:700;color:#2a1a0e;padding:11px 15px;border-radius:12px;background:linear-gradient(180deg,#fbe6bd,#dfb779)}
+.wwins{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.wwins li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.06);font-size:11.5px;font-weight:600;color:#fff3df}
+.wwins li .code{font-family:Inter,monospace;letter-spacing:1px;color:#fbe6bd;direction:ltr}
+.wwins li button{border:0;background:transparent;color:#cbbba7;cursor:pointer;font-family:inherit;font-size:10.5px;font-weight:700}
+.wwins .empty{font-weight:400;color:#b9a993}
+.wform{display:grid;gap:8px;margin-top:11px}
+.wform input{border:0;font-family:inherit;font-size:12.5px;font-weight:600;color:#fff3df;padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.08)}
+.wform input::placeholder{color:#a08e78;font-weight:400}
+.wform button{border:0;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;color:#2a1a0e;padding:12px;border-radius:12px;background:linear-gradient(180deg,#fbe6bd,#dfb779)}
+.whide{display:none!important}
+.cart-disc span:last-child{color:#9a6b2e}
+.wresult{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:22px;background:rgba(12,7,4,.72);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .4s}
+.wresult.on{opacity:1;pointer-events:auto}
+.wresult .wbox{width:100%;max-width:340px;text-align:center;border-radius:26px;padding:30px 24px 24px;transform:translateY(12px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1);
+  background:radial-gradient(120% 90% at 50% 0%,rgba(223,183,121,.35),rgba(24,18,14,.97) 62%);box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 50px rgba(223,183,121,.3)}
+.wresult.on .wbox{transform:none}
+.wresult .kicker{font-size:11px;letter-spacing:1.3px;color:#f0cd96;font-weight:700}
+.wresult .prize{margin:10px 0 2px;font-size:clamp(24px,6.5vw,31px);font-weight:700;color:#fff3df;text-shadow:0 0 26px rgba(223,183,121,.5)}
+.wresult .giftname{margin:6px 0 0;font-size:12px;color:#e4d6c1}
+.wresult .code{margin:16px auto 0;display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:14px;background:rgba(255,255,255,.1);font-family:Inter,monospace;font-size:16px;font-weight:700;letter-spacing:2px;color:#fbe6bd;direction:ltr}
+.wresult .code button{border:0;background:transparent;cursor:pointer;color:#f0cd96;font-family:inherit;font-size:11px;font-weight:700}
+.wresult .note{margin:14px 0 0;font-size:11.5px;line-height:1.8;color:#cbbba7}
+.wresult .ok{margin-top:18px;width:100%;border:0;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:700;color:#2a1a0e;padding:13px;border-radius:14px;background:linear-gradient(180deg,#fbe6bd,#dfb779)}
+@media(max-width:860px){
+  .wheel-stage{grid-template-columns:minmax(0,1fr);gap:16px}
+  .wheel-holder{width:min(92vw,400px)}
+  .wheel-page{padding:max(14px,env(safe-area-inset-top)) 12px 96px}
+}
 </style>
 </head>
 <body>
@@ -117,9 +186,57 @@
         <button class="workshop-swatch" data-workshop-color="#6a2a36" aria-label="خمري" aria-checked="false" role="radio" title="خمري" style="background:#6a2a36"></button>
       </div><div class="workshop-tools"><label class="workshop-tool" for="workshopPhotoInput">＋ أضف صورة</label><input id="workshopPhotoInput" type="file" accept="image/*" hidden><button class="workshop-tool" id="saveWorkshopPhoto">حفظ معاينة PNG</button></div></div>
     </section>
+    <section class="wheel-page" id="wheelPage" aria-label="عجلة الحظ" hidden>
+      <div class="wheel-head"><h1 class="wheel-title">عجلة الحظ</h1><p class="wheel-sub">اعزم ٣ أصحاب — كل ٣ يسجلوا من لينكك تاخد لفة.</p></div>
+      <div class="wheel-stage">
+        <div class="wheel-holder">
+          <div class="halo" aria-hidden="true"></div>
+          <svg class="wheel-pointer" viewBox="0 0 34 44" aria-hidden="true"><defs><linearGradient id="mpt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7e6"/><stop offset=".55" stop-color="#f0cd96"/><stop offset="1" stop-color="#c08a3e"/></linearGradient></defs><path d="M17 42 L3 12 Q3 3 12 3 L22 3 Q31 3 31 12 Z" fill="url(#mpt)"/></svg>
+          <svg id="mWheel" viewBox="0 0 400 400" role="img" aria-label="عجلة الحظ"></svg>
+          <button class="wheel-hub" id="mSpin" type="button"><span>لف</span><small id="mHubNote">العجلة</small></button>
+        </div>
+        <div class="wheel-panel">
+          <div class="wcard whide" id="mAuth">
+            <h2>سجّل الأول</h2>
+            <p>اكتب اسمك ورقمك عشان العجلة تتحسب باسمك.</p>
+            <form class="wform" id="mForm">
+              <input id="mName" type="text" placeholder="اسمك" autocomplete="name">
+              <input id="mPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="رقم الموبايل (01…)" autocomplete="tel">
+              <button type="submit" id="mGo">سجّل وابدأ</button>
+            </form>
+          </div>
+          <div class="wcard whide" id="mSpins">
+            <h2>لفاتك</h2>
+            <div class="wspins"><b id="mLeft">0</b><span id="mLeftWord">لفة متاحة</span></div>
+            <div class="wbar"><i id="mBar" style="width:0%"></i></div>
+            <div class="wnote" id="mNote">0 من 3 أصحاب سجلوا من لينكك</div>
+          </div>
+          <div class="wcard whide" id="mInvite">
+            <h2>لينك دعوتك</h2>
+            <p>كل ٣ يسجلوا من اللينك ده = لفة.</p>
+            <div class="winvite"><input id="mInv" readonly dir="ltr"><button id="mCopy" type="button">نسخ</button></div>
+          </div>
+          <div class="wcard whide" id="mWins">
+            <h2>كوبوناتك</h2>
+            <ul class="wwins" id="mWinsList"><li class="empty">لسه مفيش كوبونات</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="wresult" id="mResult" role="dialog" aria-modal="true" aria-label="نتيجة العجلة">
+      <div class="wbox">
+        <div class="kicker">مبروك</div>
+        <div class="prize" id="mPrize">خصم ١٠٪</div>
+        <p class="giftname whide" id="mGift"></p>
+        <div class="code"><span id="mCode">MZXXXXXX</span><button type="button" id="mCodeCopy">نسخ</button></div>
+        <p class="note" id="mRNote">الكود بيتحسب في السلة.</p>
+        <button class="ok" type="button" id="mOk">تمام</button>
+      </div>
+    </div>
     <nav class="bottom-nav" aria-label="التنقل">
     <button class="nav-btn active" data-page="home" aria-label="الرئيسية"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></button>
     <button class="nav-btn" data-page="store" aria-label="المتجر"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h16l-1 12H5L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg><span>المتجر</span></button>
+    <button class="nav-btn" data-page="wheel" aria-label="عجلة الحظ"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4.2 10.6h15.6V19a2 2 0 0 1-2 2H6.2a2 2 0 0 1-2-2v-8.4Z"/><path d="M3.2 7.6h17.6v3H3.2z"/><path d="M12 7.6V21"/><path d="M12 7.6c0-2.2-1.3-3.8-3-3.8-1.3 0-2.3.8-2.3 2 0 1.2 1.2 1.8 2.8 1.8H12Z"/><path d="M12 7.6c0-2.2 1.3-3.8 3-3.8 1.3 0 2.3.8 2.3 2 0 1.2-1.2 1.8-2.8 1.8H12Z"/></svg><span>هدية</span></button>
     <button class="nav-btn" data-page="workshop" aria-label="الورشة"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19h16M6 16l1-9h10l1 9M9 7V4h6v3M9 11h6"/></svg><span>الورشة</span></button>
     <button class="nav-btn" data-page="cart" aria-label="السلة"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h2l2.3 11.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>السلة</span><span class="cart-count" id="count">0</span></button>
   </nav>
@@ -177,11 +294,208 @@ function handlePhoto(e){const f=e.target.files&&e.target.files[0];if(!f)return;i
 function savePhoto(){if(!state.photo)return showToast('أضف صورة أولًا لحفظ المعاينة');const base=new Image(),uploaded=new Image();base.onload=()=>{uploaded.onload=()=>{const c=document.createElement('canvas');c.width=base.naturalWidth;c.height=base.naturalHeight;const ctx=c.getContext('2d');ctx.drawImage(base,0,0);ctx.save();ctx.beginPath();ctx.moveTo(159,129);ctx.lineTo(394,127);ctx.lineTo(393,289);ctx.lineTo(158,291);ctx.closePath();ctx.clip();const x=158,y=129,w=236,h=162,scale=Math.max(w/uploaded.width,h/uploaded.height),dw=uploaded.width*scale,dh=uploaded.height*scale;ctx.drawImage(uploaded,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore();c.toBlob(blob=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mahfazty-preview.png';a.click();URL.revokeObjectURL(a.href);showToast('تم حفظ معاينة المحفظة PNG')},'image/png')};uploaded.src=state.photo};base.src='./custom-base.png'}
 function addToCart(id){const p=products[id],key=p.galleryProduct?`${id}:${currentColorIndex(p)}`:String(id);state.cart[key]=(state.cart[key]||0)+1;updateCount();closeModal();showToast('اتضافت للسلة')}
 function closeModal(){overlay.innerHTML=''}
-function renderCart(){const items=Object.entries(state.cart).map(([key,q])=>{const [rawId,rawColor]=key.split(':');const p=products[Number(rawId)];return {p,q,key,colorIndex:p.galleryProduct?Number(rawColor||0):0}});const total=items.reduce((s,x)=>s+x.p.price*x.q,0);overlay.innerHTML=`<div class="modal-layer" id="modalLayer"><section class="cart-panel" role="dialog" aria-modal="true" aria-label="سلة التسوق"><button class="close" id="closeModal" aria-label="إغلاق">×</button><h2 class="cart-title">سلة التسوق <span style="font-size:12px;color:#8b8176">(${items.reduce((s,x)=>s+x.q,0)} منتجات)</span></h2><div class="cart-list">${items.length?items.map(({p,q,key,colorIndex})=>`<article class="cart-row ${p.galleryProduct?'cardholder-cart-row':''}"><img class="cart-thumb" src="${productImage(p,colorIndex)}" alt=""><div><div class="cart-name">${productDisplayName(p,colorIndex)}</div><div class="cart-meta">${priceText(p.price)} للقطعة</div><div class="quantity"><button data-qty="-${key}" aria-label="تقليل الكمية">−</button><span>${q}</span><button data-qty="+${key}" aria-label="زيادة الكمية">＋</button><button class="remove" data-remove="${key}">حذف</button></div></div><div class="line-price">${priceText(p.price*q)}</div></article>`).join(''):`<div class="empty">السلة لسه فاضية<br>اختَر محفظتك من المعرض</div>`}</div><div class="cart-total"><span>المجموع</span><span>${priceText(total)}</span></div><div class="cart-actions"><button class="primary" id="checkout">إتمام الطلب</button><button class="secondary-wide" id="continue">متابعة التسوق</button></div><div class="cart-note">معاينة محلية فقط · لا يتم إرسال أو حفظ أي طلب</div></section></div>`;
+function renderCart(){const items=Object.entries(state.cart).map(([key,q])=>{const [rawId,rawColor]=key.split(':');const p=products[Number(rawId)];return {p,q,key,colorIndex:p.galleryProduct?Number(rawColor||0):0}});const total=items.reduce((s,x)=>s+x.p.price*x.q,0);const mwdisc=(window.MWHEEL&&MWHEEL.percent)?Math.min(total,Math.round(total*MWHEEL.percent/100)):0;overlay.innerHTML=`<div class="modal-layer" id="modalLayer"><section class="cart-panel" role="dialog" aria-modal="true" aria-label="سلة التسوق"><button class="close" id="closeModal" aria-label="إغلاق">×</button><h2 class="cart-title">سلة التسوق <span style="font-size:12px;color:#8b8176">(${items.reduce((s,x)=>s+x.q,0)} منتجات)</span></h2><div class="cart-list">${items.length?items.map(({p,q,key,colorIndex})=>`<article class="cart-row ${p.galleryProduct?'cardholder-cart-row':''}"><img class="cart-thumb" src="${productImage(p,colorIndex)}" alt=""><div><div class="cart-name">${productDisplayName(p,colorIndex)}</div><div class="cart-meta">${priceText(p.price)} للقطعة</div><div class="quantity"><button data-qty="-${key}" aria-label="تقليل الكمية">−</button><span>${q}</span><button data-qty="+${key}" aria-label="زيادة الكمية">＋</button><button class="remove" data-remove="${key}">حذف</button></div></div><div class="line-price">${priceText(p.price*q)}</div></article>`).join(''):`<div class="empty">السلة لسه فاضية<br>اختَر محفظتك من المعرض</div>`}</div>${mwdisc>0?`<div class="cart-total cart-disc"><span>خصم (${MWHEEL.code})</span><span>− ${priceText(mwdisc)}</span></div>`:''}<div class="cart-total"><span>${mwdisc>0?'الإجمالي بعد الخصم':'المجموع'}</span><span>${priceText(total-mwdisc)}</span></div><div class="cart-actions"><button class="primary" id="checkout">إتمام الطلب</button><button class="secondary-wide" id="continue">متابعة التسوق</button></div><div class="cart-note">معاينة محلية فقط · لا يتم إرسال أو حفظ أي طلب</div></section></div>`;
  $('#closeModal').onclick=closeModal;$('#modalLayer').addEventListener('click',e=>{if(e.target.id==='modalLayer')closeModal()});$('#continue').onclick=closeModal;$('#checkout').onclick=()=>showToast('دي معاينة فقط، إتمام الطلب غير مفعّل');document.querySelectorAll('[data-qty]').forEach(b=>b.onclick=()=>{const action=b.dataset.qty,sgn=action[0],key=action.slice(1);state.cart[key]=Math.max(0,(state.cart[key]||0)+(sgn==='+'?1:-1));if(!state.cart[key])delete state.cart[key];updateCount();renderCart()});document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{delete state.cart[b.dataset.remove];updateCount();renderCart()});
 }
 function showToast(msg){clearTimeout(state.toastTimer);$('#toastRoot').innerHTML=`<div class="toast">${msg}</div>`;state.toastTimer=setTimeout(()=>$('#toastRoot').innerHTML='',2200)}
-document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b));const workshop=b.dataset.page==='workshop';$('#workshopPage').hidden=!workshop;$('.scene').hidden=workshop;if(b.dataset.page==='cart')renderCart();else closeModal()});
+document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b));const page=b.dataset.page;const workshop=page==='workshop',wheel=page==='wheel';$('#workshopPage').hidden=!workshop;$('#wheelPage').hidden=!wheel;$('.scene').hidden=(workshop||wheel);if(page==='cart')renderCart();else closeModal();if(wheel&&window.MWHEEL)MWHEEL.open()});
 renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if(qs.get('view')==='product')openProduct(Number(qs.get('product')||0));if(qs.get('view')==='cart'){state.cart={0:1,4:2};updateCount();renderCart()}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ===== عجلة الحظ ===== */
+(function(){
+  const SB_URL = 'https://tjphvmeoqbbxmwlgqxzr.supabase.co';
+  const SB_KEY = 'sb_publishable_918gXScUTPWM1NaQKl4Tnw_0beZqP5T';
+  const SITE = 'mahfazty';
+  const LS_SESS = 'mahfazty-wheel';
+  const LS_COUP = 'mahfazty-wheel-coupon';
+  const PRIZES = [
+    { id:'p10',  label:'خصم ١٠٪',    c1:'#f7dfae', c2:'#dfb779', ink:'#2a1a0e' },
+    { id:'p50',  label:'خصم ٥٠٪',    c1:'#9c6334', c2:'#6b3b22', ink:'#fff3df' },
+    { id:'p80',  label:'خصم ٨٠٪',    c1:'#5a3520', c2:'#33200f', ink:'#fff3df' },
+    { id:'p100', label:'خصم ١٠٠٪',   c1:'#fbf7f0', c2:'#e6dac6', ink:'#2a1a0e' },
+    { id:'gift', label:'منتج مجاني', c1:'#b07a2c', c2:'#6d4210', ink:'#fff7e6' }
+  ];
+  const SEG = 360 / PRIZES.length, CX = 200, CY = 200, R = 196;
+  const $ = s => document.querySelector(s);
+  let db = null, sess = null, rotation = 0, busy = false, st = null;
+
+  try { sess = JSON.parse(localStorage.getItem(LS_SESS) || 'null'); } catch(e){ sess = null; }
+
+  function client(){
+    if (!db && window.supabase) db = window.supabase.createClient(SB_URL, SB_KEY);
+    return db;
+  }
+  async function rpc(fn, body){
+    const c = client();
+    if (!c) throw new Error('النت مش شغال، جرّب تاني');
+    const r = await c.rpc(fn, body);
+    if (r.error) throw new Error(r.error.message);
+    return r.data;
+  }
+  function toast(msg){ if (window.showToast) showToast(msg); }
+  function copy(text, okMsg){
+    const done = () => toast(okMsg || 'اتنسخ');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+    function fallback(){
+      const i = document.createElement('input'); i.value = text; document.body.appendChild(i); i.select();
+      try { document.execCommand('copy'); done(); } catch(e){ toast('انسخ الكود بإيدك'); }
+      i.remove();
+    }
+  }
+
+  /* ---------- رسم العجلة ---------- */
+  function pt(a, r){ const rad = a * Math.PI / 180; return [CX + r * Math.sin(rad), CY - r * Math.cos(rad)]; }
+  function wedge(a0, a1){
+    const [x0,y0] = pt(a0, R), [x1,y1] = pt(a1, R), large = (a1 - a0) > 180 ? 1 : 0;
+    return 'M' + CX + ' ' + CY + ' L' + x0.toFixed(2) + ' ' + y0.toFixed(2) +
+           ' A' + R + ' ' + R + ' 0 ' + large + ' 1 ' + x1.toFixed(2) + ' ' + y1.toFixed(2) + ' Z';
+  }
+  function drawWheel(){
+    let defs = '', body = '';
+    PRIZES.forEach((p, i) => {
+      const a0 = i * SEG, mid = a0 + SEG / 2;
+      defs += '<linearGradient id="mg' + i + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + p.c1 + '"/><stop offset="1" stop-color="' + p.c2 + '"/></linearGradient>';
+      body += '<path d="' + wedge(a0, a0 + SEG) + '" fill="url(#mg' + i + ')"/>';
+      body += '<g transform="rotate(' + mid.toFixed(2) + ' ' + CX + ' ' + CY + ')"><text x="' + CX + '" y="' + (CY - R * 0.60).toFixed(1) + '" text-anchor="middle" font-family="Noto Sans Arabic, Tahoma, sans-serif" font-weight="700" font-size="16" fill="' + p.ink + '">' + p.label + '</text></g>';
+    });
+    defs += '<radialGradient id="mgloss" cx=".34" cy=".18" r=".92"><stop offset="0" stop-color="#ffffff" stop-opacity=".30"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".05"/><stop offset="1" stop-color="#000000" stop-opacity=".28"/></radialGradient>';
+    $('#mWheel').innerHTML = '<defs>' + defs + '</defs>' + body + '<circle cx="' + CX + '" cy="' + CY + '" r="' + R + '" fill="url(#mgloss)" pointer-events="none"/>';
+  }
+
+  /* ---------- الحالة ---------- */
+  function paint(s){
+    st = s;
+    const left = Number(s.left || 0), refs = Number(s.refs || 0);
+    $('#mAuth').classList.add('whide');
+    ['#mSpins','#mInvite','#mWins'].forEach(x => $(x).classList.remove('whide'));
+    $('#mLeft').textContent = left;
+    $('#mLeftWord').textContent = left === 1 ? 'لفة متاحة' : (left === 2 ? 'لفتين متاحين' : 'لفات متاحة');
+    $('#mBar').style.width = Math.min(100, (refs % 3) / 3 * 100) + '%';
+    $('#mNote').textContent = refs + ' من 3 أصحاب سجلوا من لينكك' + (refs && refs % 3 ? ' — فاضل ' + (3 - refs % 3) : '');
+    $('#mInv').value = location.origin + location.pathname + '?inv=' + s.code + '&w=1';
+    const hub = $('#mSpin');
+    hub.disabled = left <= 0;
+    $('#mHubNote').textContent = left > 0 ? (left + ' لفة') : 'مفيش لفات';
+    const wins = s.wins || [];
+    $('#mWinsList').innerHTML = wins.length
+      ? wins.map(w => '<li><span>' + w.label + '</span><span class="code">' + (w.coupon || '') + '</span><button type="button" data-mcopy="' + (w.coupon || '') + '">نسخ</button></li>').join('')
+      : '<li class="empty">لسه مفيش كوبونات</li>';
+    document.querySelectorAll('[data-mcopy]').forEach(b => b.onclick = () => copy(b.dataset.mcopy));
+  }
+  function needAuth(){
+    $('#mAuth').classList.remove('whide');
+    ['#mSpins','#mInvite','#mWins'].forEach(x => $(x).classList.add('whide'));
+    $('#mSpin').disabled = true;
+    $('#mHubNote').textContent = 'سجل الأول';
+  }
+
+  async function load(){
+    if (!sess || !sess.phone || !sess.token){ needAuth(); return; }
+    try {
+      const s = await rpc('wheel_state', { p_site: SITE, p_phone: sess.phone, p_token: sess.token });
+      if (!s || !s.ok){ needAuth(); return; }
+      paint(s);
+    } catch(e){ needAuth(); }
+  }
+
+  async function join(phone, name){
+    const ref = localStorage.getItem('wheel-ref') || new URLSearchParams(location.search).get('inv') || null;
+    const s = await rpc('wheel_join', { p_site: SITE, p_phone: phone, p_name: name || null, p_ref: ref });
+    if (!s || !s.ok) throw new Error(s && s.message === 'bad_phone' ? 'رقم الموبايل لازم 11 رقم ويبدأ بـ 01' : ((s && s.message) || 'حصلت مشكلة'));
+    sess = { phone: phone, token: s.token };
+    localStorage.setItem(LS_SESS, JSON.stringify(sess));
+    localStorage.removeItem('wheel-ref');
+    paint(s);
+  }
+
+  /* ---------- الدوران ---------- */
+  function animateTo(idx){
+    return new Promise(resolve => {
+      const center = idx * SEG + SEG / 2;
+      const jitter = (Math.random() * 2 - 1) * (SEG * 0.28);
+      const cur = ((rotation % 360) + 360) % 360;
+      const delta = (((-center + jitter) - cur) % 360 + 360) % 360;
+      rotation += 360 * 5 + delta;
+      const w = $('#mWheel');
+      w.style.transition = 'transform 4.6s cubic-bezier(.12,.72,.05,1)';
+      w.style.transform = 'rotate(' + rotation.toFixed(2) + 'deg)';
+      setTimeout(resolve, 4780);
+    });
+  }
+  async function spin(){
+    if (busy) return;
+    if (!sess || !sess.token){ needAuth(); return; }
+    if (!st || Number(st.left) <= 0){ toast('مفيش لفات — اعزم ٣ أصحاب تاخد لفة'); return; }
+    busy = true;
+    const hub = $('#mSpin');
+    hub.classList.add('spinning'); hub.disabled = true;
+    try {
+      const r = await rpc('wheel_spin', { p_site: SITE, p_phone: sess.phone, p_token: sess.token });
+      if (!r || !r.ok){ toast(r && r.message === 'no_spins' ? 'مفيش لفات متاحة' : 'حصلت مشكلة، جرّب تاني'); return; }
+      const idx = Math.max(0, PRIZES.findIndex(p => p.id === r.prize));
+      await animateTo(idx);
+      paint(r);
+      result(r);
+      if (r.prize !== 'gift' && r.coupon){
+        const percent = { p10:10, p50:50, p80:80, p100:100 }[r.prize] || 0;
+        localStorage.setItem(LS_COUP, JSON.stringify({ code:r.coupon, percent:percent }));
+        setCartCoupon({ code:r.coupon, percent:percent });
+      }
+    } catch(e){ toast(e.message); }
+    finally { busy = false; hub.classList.remove('spinning'); hub.disabled = !st || Number(st.left) <= 0; }
+  }
+
+  function result(r){
+    $('#mPrize').textContent = r.label || '';
+    $('#mGift').classList.toggle('whide', r.prize !== 'gift');
+    if (r.prize === 'gift') $('#mGift').textContent = r.gift ? ('الهدية: ' + r.gift) : '';
+    $('#mCode').textContent = r.coupon || '';
+    $('#mCodeCopy').onclick = () => copy(r.coupon || '', 'اتنسخ الكود');
+    $('#mRNote').textContent = r.prize === 'gift'
+      ? 'كود الهدية محفوظ باسمك — هنكلمك على رقمك عشان توصيلها.'
+      : 'الكود بيتحسب في سلة المشتريات، وصالح ٣٠ يوم.';
+    $('#mResult').classList.add('on');
+  }
+
+  /* ---------- كوبون السلة ---------- */
+  function setCartCoupon(c){ window.MWHEEL = window.MWHEEL || {}; window.MWHEEL.code = c.code; window.MWHEEL.percent = Number(c.percent) || 0; }
+  async function restoreCoupon(){
+    let c = null;
+    try { c = JSON.parse(localStorage.getItem(LS_COUP) || 'null'); } catch(e){ c = null; }
+    if (!c || !c.code) return;
+    setCartCoupon(c);
+    try {
+      const r = await rpc('wheel_coupon', { p_site: SITE, p_code: c.code });
+      if (r && r.ok) setCartCoupon({ code: c.code, percent: r.percent });
+      else { localStorage.removeItem(LS_COUP); setCartCoupon({ code:'', percent:0 }); }
+    } catch(e){}
+  }
+
+  /* ---------- تشغيل ---------- */
+  window.MWHEEL = { code:'', percent:0, open: function(){ load(); } };
+  drawWheel();
+  $('#mSpin').onclick = spin;
+  $('#mCopy').onclick = () => copy($('#mInv').value, 'اتنسخ لينك الدعوة');
+  $('#mOk').onclick = () => $('#mResult').classList.remove('on');
+  $('#mResult').onclick = e => { if (e.target.id === 'mResult') $('#mResult').classList.remove('on'); };
+  $('#mForm').onsubmit = async e => {
+    e.preventDefault();
+    const phone = ($('#mPhone').value || '').replace(/\D/g, '');
+    const name = ($('#mName').value || '').trim();
+    if (!/^01\d{9}$/.test(phone)) return toast('اكتب رقم موبايل صح (11 رقم يبدأ بـ 01)');
+    if (name.length < 3) return toast('اكتب اسمك');
+    const btn = $('#mGo'); btn.disabled = true;
+    try { await join(phone, name); toast('اتسجلت — أهلاً بيك'); }
+    catch(err){ toast(err.message || 'حصلت مشكلة'); }
+    finally { btn.disabled = false; }
+  };
+
+  restoreCoupon().then(load);
+  const qs = new URLSearchParams(location.search);
+  if (qs.get('w') === '1'){ const b = document.querySelector('.nav-btn[data-page="wheel"]'); if (b) b.click(); }
+})();
 </script>
 </body></html>
