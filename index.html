@@ -257,8 +257,22 @@
 .login-go.done{background:linear-gradient(180deg,#d8ac6d,#b3863f);color:#241708}
 .login-alt{align-self:center;font-size:11.5px;color:#8a7358;background:none;padding:6px;text-decoration:underline;text-underline-offset:3px}
 .login-err{font-size:11px;color:#a8452c;min-height:14px}
+.login-extra{display:none;flex-direction:column;gap:9px}
+.login-extra.on{display:flex}
 @media(max-width:680px){
- .login-panel{grid-template-columns:1fr;gap:10px;width:100vw;max-height:94dvh;border-radius:23px 23px 0 0;padding:18px 20px max(18px,env(safe-area-inset-bottom));overflow:auto}
+ .login-panel{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;gap:10px;width:100vw;max-height:94dvh;border-radius:23px 23px 0 0;padding:18px 20px max(18px,env(safe-area-inset-bottom));overflow:auto}
+ .login-panel:has(.login-extra.on){max-height:96dvh}
+ .login-panel:has(.login-extra.on) .login-stage{padding:22px 0 2px}
+ .login-panel:has(.login-extra.on) .lock-wrap{width:136px;height:158px}
+ .login-panel:has(.login-extra.on) .shackle{width:74px;height:58px}
+ .login-panel:has(.login-extra.on) .lock-body{width:120px;height:118px;border-radius:32px}
+ .login-panel:has(.login-extra.on) .dial{width:103px;height:103px}
+ .login-panel:has(.login-extra.on) .login-form p{display:none}
+ .login-panel:has(.login-extra.on) .login-form{gap:6px}
+ .login-panel:has(.login-extra.on) .login-form input{height:38px;font-size:12px}
+ .login-panel:has(.login-extra.on) .login-form label{font-size:10px}
+ .login-panel:has(.login-extra.on) .login-go{height:44px;margin-top:2px}
+ .login-panel:has(.login-extra.on) .login-extra{gap:6px}
  .lock-wrap{width:190px;height:222px}
  .shackle{width:100px;height:80px}
  .lock-body{width:168px;height:164px;border-radius:44px}
@@ -718,6 +732,14 @@ renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if
         <input id="loginEmail" type="email" autocomplete="email" dir="ltr">
         <label for="loginPass">كلمة السر</label>
         <input id="loginPass" type="password" autocomplete="current-password" dir="ltr">
+        <div class="login-extra" id="loginExtra">
+          <label for="loginName">الاسم</label>
+          <input id="loginName" type="text" autocomplete="name" dir="rtl">
+          <label for="loginPhone">الموبايل</label>
+          <input id="loginPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+          <label for="loginAddr">العنوان</label>
+          <input id="loginAddr" type="text" autocomplete="street-address" dir="rtl">
+        </div>
         <div class="login-err" id="loginErr"></div>
         <button class="login-go" id="loginGo">دخول</button>
         <button class="login-alt" id="loginAlt">معندكش حساب؟ اعمل واحد</button>
@@ -746,6 +768,7 @@ renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if
       document.getElementById('loginTitle').textContent = mode==='in'?'ادخل على حسابك':'اعمل حساب جديد';
       document.getElementById('loginAlt').textContent = mode==='in'?'معندكش حساب؟ اعمل واحد':'عندك حساب؟ ادخل';
       document.getElementById('loginGo').textContent = mode==='in'?'دخول':'إنشاء الحساب';
+      document.getElementById('loginExtra').classList.toggle('on', mode==='up');
       err.textContent='';
     };
     document.getElementById('loginGo').onclick=()=>submit(mail,pass,err);
@@ -757,6 +780,16 @@ renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if
     err.textContent='';
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err.textContent='اكتب بريد إلكتروني صح'; mail.focus(); return }
     if(password.length<6){ err.textContent='كلمة السر ٦ حروف على الأقل'; pass.focus(); return }
+    let meta=null;
+    if(mode==='up'){
+      const name=(document.getElementById('loginName').value||'').trim();
+      const phone=(document.getElementById('loginPhone').value||'').replace(/\D/g,'');
+      const addr=(document.getElementById('loginAddr').value||'').trim();
+      if(name.length<3){ err.textContent='اكتب اسمك'; return }
+      if(!/^01\d{9}$/.test(phone)){ err.textContent='اكتب رقم موبايل صح (11 رقم يبدأ بـ 01)'; return }
+      if(addr.length<8){ err.textContent='اكتب عنوان التوصيل'; return }
+      meta={full_name:name, phone, address:addr};
+    }
     turn(6);
     busy=true;
     const btn=document.getElementById('loginGo');
@@ -766,7 +799,7 @@ renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if
     try{
       const res = mode==='in'
         ? await c.auth.signInWithPassword({email,password})
-        : await c.auth.signUp({email,password});
+        : await c.auth.signUp({email,password,options:meta?{data:meta}:undefined});
       if(res.error) throw res.error;
       const sess=res.data&&res.data.session;
       if(mode==='up'&&!sess){ err.textContent='اتعمل حساب — اتحقق من بريدك لو مطلوب، أو ادخل.'; busy=false; btn.disabled=false; return }
