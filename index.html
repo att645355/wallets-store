@@ -113,8 +113,8 @@
 .cart-line-price{font-size:11px;line-height:1.3;color:#665440;margin-top:2px}
 .cart-line-total{font-size:13px;font-weight:800;color:#382717;white-space:nowrap;direction:rtl}
 .cart-line-controls{display:flex;align-items:center;gap:7px;margin-top:4px;color:#352719;font-size:12px;font-weight:800}
-.cart-line-controls button{width:25px;height:25px;padding:0;border:0;border-radius:50%;background:#efe5d4;color:#352719;font-size:15px;font-weight:800;cursor:pointer;touch-action:manipulation}
-.cart-line-controls .cart-remove{width:auto;min-width:42px;padding:0 8px;border-radius:999px;background:#f4ece0;color:#7c3d31;font-size:10px}
+.cart-line-controls button{width:30px;height:30px;padding:0;border:0;border-radius:50%;background:#efe5d4;color:#352719;font-size:17px;font-weight:800;cursor:pointer;touch-action:manipulation}
+.cart-line-controls .cart-remove{width:auto;min-width:46px;height:30px;padding:0 9px;border-radius:999px;background:#f4ece0;color:#7c3d31;font-size:11px}
 .cart-empty{display:grid;place-items:center;min-height:60px;color:#65533e;font-size:13px}
 .cart-empty-bare{min-height:104px;margin:0 auto;width:min(520px,100%);padding:6px 12px;background:none;box-shadow:none;border-radius:0;color:#5d4b38;font-size:14px;font-weight:700;text-align:center;line-height:1.9}
 .cart-woven .cart-summary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;margin:0 auto;width:min(720px,100%);padding:0 10px;flex:0 0 auto}
@@ -366,6 +366,7 @@ function toggleGalleryCart(id,source){const p=products[id];if(!p||p.price==null)
 function addToCart(id,source,cartKey){const p=products[id];if(!p||p.price==null)return Promise.resolve();const key=cartKey||(p.galleryProduct?`${id}:${currentColorIndex(p)}`:String(id));state.cart[key]=(state.cart[key]||0)+1;updateCount();return playCartFx(source,closeModal)}
 function closeModal(){overlay.innerHTML=''}
 function renderCart(){
+ const _prevList=overlay.querySelector('.cart-items-list');const _prevScroll=_prevList?_prevList.scrollTop:0;
  const items=Object.entries(state.cart).map(([key,q])=>{const [rawId,rawColor]=key.split(':');const p=rawId==='w'?workshopProduct:products[Number(rawId)],workshop=rawColor?.startsWith('w-'),hex=workshop?'#'+rawColor.slice(2):null,colorName=hex?({'#181817':'أسود','#805033':'بني','#ac6a3f':'عسلي','#2f4058':'كحلي','#485340':'زيتي','#6a2a36':'خمري'}[hex]||'مختار'):null,colorIndex=p.galleryProduct?Number(rawColor||0):currentColorIndex(p);return {p,q,key,image:workshop?(state.workshopCartImages[key]||'./custom-base-white-v3.png'):productImage(p,colorIndex),displayName:workshop?`${p.name} · ${colorName}`:productDisplayName(p,colorIndex)}});
  const total=items.reduce((sum,item)=>sum+item.p.price*item.q,0);
  const mwdisc=(window.MWHEEL&&window.MWHEEL.percent)?Math.min(total,Math.round(total*window.MWHEEL.percent/100)):0;
@@ -378,6 +379,7 @@ function renderCart(){
  const checkout=$('#checkout');if(window.HFX){const orderFx=window.HFX.order(checkout,'إتمام الطلب','الطلب غير مفعّل');checkout.onclick=()=>{if(items.length)orderFx.play()}}else checkout.onclick=()=>{};
  document.querySelectorAll('[data-qty]').forEach(b=>b.onclick=()=>{const action=b.dataset.qty,sign=action[0],key=action.slice(1);state.cart[key]=Math.max(0,(state.cart[key]||0)+(sign==='+'?1:-1));if(!state.cart[key])delete state.cart[key];updateCount();renderCart()});
  document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{delete state.cart[b.dataset.remove];updateCount();renderCart()});
+ const _list=overlay.querySelector('.cart-items-list');if(_list&&_prevScroll)_list.scrollTop=_prevScroll;
 }
 function showToast(msg){clearTimeout(state.toastTimer);$('#toastRoot').innerHTML=`<div class="toast">${msg}</div>`;state.toastTimer=setTimeout(()=>$('#toastRoot').innerHTML='',2200)}
 document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b));const page=b.dataset.page;const workshop=page==='workshop',wheel=page==='wheel';$('#workshopPage').hidden=!workshop;$('#wheelPage').hidden=!wheel;$('.scene').hidden=(workshop||wheel);if(page==='cart')renderCart();else closeModal();if(wheel&&window.MWHEEL)MWHEEL.open()});
