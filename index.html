@@ -383,7 +383,7 @@ function renderCart(){
 }
 function showToast(msg){clearTimeout(state.toastTimer);$('#toastRoot').innerHTML=`<div class="toast">${msg}</div>`;state.toastTimer=setTimeout(()=>$('#toastRoot').innerHTML='',2200)}
 document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b));const page=b.dataset.page;const workshop=page==='workshop',wheel=page==='wheel';$('#workshopPage').hidden=!workshop;$('#wheelPage').hidden=!wheel;$('.scene').hidden=(workshop||wheel);if(page==='cart')renderCart();else closeModal();if(wheel&&window.MWHEEL)MWHEEL.open()});
-renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if(qs.get('view')==='product')openProduct(Number(qs.get('product')||0));if(qs.get('view')==='cart'){state.cart={0:1,4:2};updateCount();renderCart()}
+renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if(qs.get('view')==='product')openProduct(Number(qs.get('product')||0));if(qs.get('view')==='cart'){state.cart={0:1,4:2};updateCount();renderCart()}if(qs.get('w')==='1'){document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));$('#workshopPage').hidden=true;$('#wheelPage').hidden=false;$('.scene').hidden=true;if(window.MWHEEL)MWHEEL.open()}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
