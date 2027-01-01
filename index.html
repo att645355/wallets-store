@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content" />
 <meta name="theme-color" content="#24160f" />
 <title>MAHFAZTY — SANDOS</title>
 <style>
@@ -270,7 +270,7 @@
  .login-panel:has(.login-extra.on) .dial{width:103px;height:103px}
  .login-panel:has(.login-extra.on) .login-form p{display:none}
  .login-panel:has(.login-extra.on) .login-form{gap:6px}
- .login-panel:has(.login-extra.on) .login-form input{height:38px;font-size:12px}
+ .login-panel:has(.login-extra.on) .login-form input{height:44px;font-size:16px}
  .login-panel:has(.login-extra.on) .login-form label{font-size:10px}
  .login-panel:has(.login-extra.on) .login-go{height:44px;margin-top:2px}
  .login-panel:has(.login-extra.on) .login-extra{gap:6px}
@@ -279,7 +279,21 @@
  .lock-body{width:168px;height:164px;border-radius:44px}
  .dial{width:144px;height:144px}
  .login-form h2{font-size:17px}
- .login-form input{height:42px}
+ .login-form input{height:46px;font-size:16px}
+ .login-extra input{font-size:16px}
+ .login-panel.kbd{max-height:100dvh;padding-top:8px;gap:6px}
+ .login-panel.kbd .login-stage{padding:6px 0 0;gap:2px}
+ .login-panel.kbd .lock-wrap{width:112px;height:130px}
+ .login-panel.kbd .shackle{width:62px;height:48px}
+ .login-panel.kbd .lock-body{width:100px;height:97px;border-radius:28px}
+ .login-panel.kbd .dial{width:86px;height:86px}
+ .login-panel.kbd .login-form input{height:42px}
+ .login-panel.kbd .login-go{height:44px}
+ .login-panel.kbd .login-alt{padding:2px;font-size:11px}
+ .login-panel.kbd .login-form p{display:none}
+ .login-panel.kbd .login-form h2{display:none}
+ .login-panel.kbd .lock-state{display:none}
+ .login-panel.kbd .login-form{gap:7px}
  .acct-btn{top:max(10px,env(safe-area-inset-top));right:11px;width:34px;height:34px}
 }
 </style>
@@ -777,6 +791,17 @@ renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if
       err.textContent='';
     };
     document.getElementById('loginGo').onclick=()=>submit(mail,pass,err);
+    const layer=document.getElementById('loginLayer');
+    const panel=layer.querySelector('.login-panel');
+    const isPhone=()=>window.matchMedia('(max-width:680px)').matches;
+    layer.addEventListener('focusin',e=>{
+      if(!isPhone()||!e.target.matches('input'))return;
+      panel.classList.add('kbd');
+      setTimeout(()=>{try{e.target.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}},260);
+    });
+    layer.addEventListener('focusout',()=>{
+      setTimeout(()=>{const a=document.activeElement;if(!a||!a.matches('#loginLayer input'))panel.classList.remove('kbd')},140);
+    });
     mail.focus({preventScroll:true});
   }
   async function submit(mail,pass,err){
