@@ -260,6 +260,11 @@
 .login-err{font-size:11px;color:#a8452c;min-height:14px}
 .login-extra{display:none;flex-direction:column;gap:9px}
 .login-extra.on{display:flex}
+.addr-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.addr-locate{background:none;padding:0;font:700 11px/1 inherit;color:#b07a2e;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.addr-locate:disabled{opacity:.6;cursor:default}
+.login-hint{font-size:10.5px;color:#8a735a;min-height:12px}
+.login-hint.err{color:#a8452c}
 @media(max-width:680px){
  .login-panel{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;gap:10px;width:100vw;max-height:94dvh;border-radius:23px 23px 0 0;padding:18px 20px max(18px,env(safe-area-inset-bottom));overflow:auto}
  .login-panel:has(.login-extra.on){max-height:96dvh}
@@ -756,8 +761,9 @@ renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if
           <input id="loginName" type="text" autocomplete="name" dir="rtl">
           <label for="loginPhone">الموبايل</label>
           <input id="loginPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
-          <label for="loginAddr">العنوان</label>
+          <div class="addr-row"><label for="loginAddr">العنوان</label><button type="button" class="addr-locate" id="addrLocate">حدد موقعي</button></div>
           <input id="loginAddr" type="text" autocomplete="street-address" dir="rtl">
+          <div class="login-hint" id="loginHint"></div>
         </div>
         <div class="login-err" id="loginErr"></div>
         <button class="login-go" id="loginGo">دخول</button>
@@ -782,6 +788,8 @@ renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if
     document.getElementById('loginLayer').addEventListener('click',e=>{if(e.target.id==='loginLayer')closeModal()});
     const pass=document.getElementById('loginPass'), mail=document.getElementById('loginEmail'), err=document.getElementById('loginErr');
     pass.addEventListener('input',()=>{turn(Math.min(pass.value.length,rings))});
+    const locateBtn=document.getElementById('addrLocate');
+    if(locateBtn) locateBtn.onclick=()=>locateAddress();
     document.getElementById('loginAlt').onclick=()=>{
       mode = mode==='in'?'up':'in';
       document.getElementById('loginTitle').textContent = mode==='in'?'ادخل على حسابك':'اعمل حساب جديد';
@@ -803,6 +811,29 @@ renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if
       setTimeout(()=>{const a=document.activeElement;if(!a||!a.matches('#loginLayer input'))panel.classList.remove('kbd')},140);
     });
     mail.focus({preventScroll:true});
+  }
+  function locateAddress(){
+    const btn=document.getElementById('addrLocate'), field=document.getElementById('loginAddr'), hint=document.getElementById('loginHint');
+    const say=(t,bad)=>{ if(hint){hint.textContent=t;hint.classList.toggle('err',!!bad)} };
+    if(!navigator.geolocation){ say('جهازك مش بيدعم تحديد الموقع — اكتب العنوان بإيدك',true); return }
+    btn.disabled=true; const old=btn.textContent; btn.textContent='بيجيب موقعك…'; say('');
+    navigator.geolocation.getCurrentPosition(async pos=>{
+      try{
+        const {latitude:lat,longitude:lon}=pos.coords;
+        const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=ar`);
+        const d=await r.json();
+        const parts=[d.city||d.locality||d.principalSubdivision,d.principalSubdivision&&d.principalSubdivision!==d.city?d.principalSubdivision:'',d.countryName||''].filter(Boolean);
+        const addr=parts.join('، ');
+        if(!addr) throw new Error('no address');
+        field.value=addr; say('اتكتب العنوان من موقعك — زوّد رقم العمارة لو تحب');
+      }catch(e){
+        say('معرفناش نجيب العنوان من موقعك — اكتبه بإيدك',true);
+      }finally{ btn.disabled=false; btn.textContent=old }
+    },err=>{
+      btn.disabled=false; btn.textContent=old;
+      if(err&&err.code===1) say('من غير إذن الموقع مش هنقدر نجيبه — اكتب العنوان بإيدك',true);
+      else say('معرفناش نحدد موقعك دلوقتي — جرّب تاني أو اكتب العنوان',true);
+    },{enableHighAccuracy:false,timeout:10000,maximumAge:60000});
   }
   async function submit(mail,pass,err){
     if(busy)return;
