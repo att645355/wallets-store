@@ -717,7 +717,7 @@ renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if
         <label for="loginEmail">البريد الإلكتروني</label>
         <input id="loginEmail" type="email" autocomplete="email" dir="ltr">
         <label for="loginPass">كلمة السر</label>
-        <input id="loginPass" type="password" autocomplete="current-password" maxlength="6" dir="ltr">
+        <input id="loginPass" type="password" autocomplete="current-password" dir="ltr">
         <div class="login-err" id="loginErr"></div>
         <button class="login-go" id="loginGo">دخول</button>
         <button class="login-alt" id="loginAlt">معندكش حساب؟ اعمل واحد</button>
@@ -727,7 +727,7 @@ renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if
   function paint(){
     document.querySelectorAll('#loginLayer .ring').forEach(g=>g.classList.toggle('aligned',Number(g.dataset.ring)<aligned));
     const st=document.getElementById('lockState');
-    if(st) st.textContent = aligned>=rings?'مفتوح':(aligned?`${aligned} من ${rings} حلقات في السطر`:'مقفول');
+    if(st) st.textContent = aligned?`${aligned} من ${rings} حلقات في السطر`:'مقفول';
   }
   function turn(n){
     const list=document.querySelectorAll('#loginLayer .ring');
@@ -782,6 +782,7 @@ renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if
   function success(){
     const w=document.getElementById('lockWrap');
     w.classList.add('open'); paint();
+    const ls=document.getElementById('lockState'); if(ls) ls.textContent='مفتوح';
     const btn=document.getElementById('loginGo');
     btn.textContent='أهلاً بيك'; btn.classList.add('done'); btn.disabled=false;
     setTimeout(()=>{ if(document.getElementById('loginLayer')) closeModal() },1600);
