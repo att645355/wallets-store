@@ -20,10 +20,15 @@
 .room-floor{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,rgba(15,10,7,.04),rgba(20,13,9,.22) 22%,rgba(12,9,7,.74)),radial-gradient(ellipse at 50% 0,rgba(255,191,111,.18),transparent 65%);mix-blend-mode:screen;opacity:.68}
 .room-floor:after{content:"";position:absolute;inset:8% 14% 18%;background:repeating-linear-gradient(180deg,rgba(255,212,153,.08) 0 1px,transparent 1px 13px);filter:blur(4px);opacity:.55}
 .scene-label{position:absolute;top:18px;left:20px;direction:ltr;color:rgba(255,245,230,.94);font:600 10px/1.2 Arial,sans-serif;letter-spacing:.24em;z-index:5;text-shadow:0 2px 15px #24150e;background:rgba(23,14,9,.58);border:1px solid rgba(244,212,168,.18);border-radius:999px;padding:8px 11px;box-shadow:0 5px 18px rgba(0,0,0,.2)}
-.gallery{position:absolute;inset:58px 7% 104px;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:0;perspective:none}
+.gallery{position:absolute;inset:58px 7% 104px;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:0;perspective:none}
 .row{display:contents}
-.gallery:before{content:"";position:absolute;inset:0 -2%;z-index:0;pointer-events:none;background:linear-gradient(180deg,transparent calc(100% - 78px),rgba(255,196,132,.05) calc(100% - 68px),rgba(255,209,152,.16) calc(100% - 50px),rgba(201,138,86,.96) calc(100% - 38px),rgba(120,65,35,.98) calc(100% - 30px),rgba(52,28,16,.99) calc(100% - 22px),rgba(20,12,8,.9) calc(100% - 15px),transparent calc(100% - 12px));background-size:100% 50%;background-repeat:repeat-y;filter:drop-shadow(0 8px 9px rgba(0,0,0,.45))}
+.gallery:before{content:"";position:absolute;inset:0 -2%;z-index:0;pointer-events:none;background:linear-gradient(180deg,transparent calc(100% - 78px),rgba(255,196,132,.05) calc(100% - 68px),rgba(255,209,152,.16) calc(100% - 50px),rgba(201,138,86,.96) calc(100% - 38px),rgba(120,65,35,.98) calc(100% - 30px),rgba(52,28,16,.99) calc(100% - 22px),rgba(20,12,8,.9) calc(100% - 15px),transparent calc(100% - 12px));background-size:100% 33.3333%;background-repeat:repeat-y;filter:drop-shadow(0 8px 9px rgba(0,0,0,.45))}
 .shelf-space:before{display:none}.shelf-space{pointer-events:none}
+.cart-add{position:absolute;right:6px;bottom:38px;z-index:3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#2a1a0e;background:linear-gradient(180deg,#f2d9b1,#cf9f5f);box-shadow:0 6px 14px rgba(20,12,6,.45),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .18s ease,background .25s ease;cursor:pointer}
+.cart-add svg{width:17px;height:17px;display:block}
+.cart-add:active{transform:scale(.92)}
+.cart-add.in{background:linear-gradient(180deg,#7c9a63,#4d6a3c);color:#fff8ec}
+@media(max-width:680px){.cart-add{width:31px;height:31px;right:4px;bottom:34px}.cart-add svg{width:15px;height:15px}}
 .spot{position:relative;z-index:1;height:100%;min-width:0;border:0;background:transparent;color:inherit;padding:0 8px 40px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;transition:transform .2s ease,filter .2s ease;overflow:visible;cursor:pointer}
 .spot:before{content:"";position:absolute;left:22%;right:22%;bottom:32px;height:9px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(6px);z-index:0}
 .spot:hover,.spot:focus-visible{transform:translateY(-4px);filter:brightness(1.06);outline:none}
@@ -93,7 +98,7 @@
 @media(max-width:680px){
 #app{min-height:0}.scene{background-position:center;background-size:auto 100%}.scene:before{background:radial-gradient(ellipse at 50% 7%,rgba(255,207,138,.14),transparent 32%),linear-gradient(180deg,rgba(24,12,6,.04),rgba(12,8,5,.16) 82%,rgba(10,7,5,.6))}.room-wall{width:12%;bottom:12%;opacity:.78}.room-wall.left{clip-path:polygon(0 0,100% 1%,100% 100%,0 100%);background:linear-gradient(90deg,rgba(202,167,119,.38),rgba(26,16,11,.65));box-shadow:inset -14px 0 24px rgba(0,0,0,.42)}.room-wall.right{clip-path:polygon(0 1%,100% 0,100% 100%,0 100%);background:linear-gradient(270deg,rgba(202,167,119,.34),rgba(26,16,11,.65));box-shadow:inset 14px 0 24px rgba(0,0,0,.42)}.room-ceiling{left:10%;right:10%;height:8%}.room-ceiling:after{top:10%;left:25%;right:25%;height:2px}.room-floor{height:15%;opacity:.82}
 .scene-label{top:max(12px,env(safe-area-inset-top));left:11px;font-size:9px;letter-spacing:.19em;padding:7px 9px}
-.gallery{inset:6% 3% 92px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.gallery{inset:6% 3% 92px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
 .gallery:before{inset:0 -3%;background-size:100% 50%}
 .spot{padding:0 5px 38px;gap:5px}.spot:before{bottom:30px;left:20%;right:20%}
 .chip-name{font-size:13px;line-height:1.2}.chip-price{font-size:12px}
@@ -363,6 +368,7 @@
     <button class="nav-btn" data-page="cart" aria-label="السلة"><span>السلة</span><span class="cart-count" id="count">0</span></button>
   </nav>
   <div id="overlay"></div>
+  <div id="toastRoot"></div>
 </div>
 <script src="./hadiya-fx.js"></script>
 <script>
@@ -381,7 +387,9 @@ const products=[
  {id:0,name:'محفظة VIOLA',image:'./viola-black.png',price:999,galleryProduct:true,viola:true,material:'جلد',description:'محفظة جلدية من VIOLA، متاحة بستة ألوان.',features:['بتشيل من ٦ لـ ٨ كروت','بتقفل بمغناطيس','مكان للفلوس','جلد طبيعي بخياطة يدوية'],colors:[{name:'أسود',hex:'#171615',image:'./viola-black.png'},{name:'بني',hex:'#765136',image:'./viola-brown.png'},{name:'خمري',hex:'#6a2a36',image:'./viola-burgundy.png'},{name:'عسلي',hex:'#ad6a42',image:'./viola-caramel.png'},{name:'أخضر',hex:'#485340',image:'./viola-green.png'},{name:'كحلي',hex:'#2f4058',image:'./viola-navy.png'}],images:['./viola-black.png','./viola-brown.png','./viola-burgundy.png','./viola-caramel.png','./viola-green.png','./viola-navy.png','./viola-inside.jpg']},
  {id:1,name:'حافظة بطاقات ألومنيوم',image:'./aluminum-main.png',price:144,galleryProduct:true,cardholder:true,material:'ألومنيوم',description:'حافظة بطاقات من الألومنيوم مع حماية RFID.',colors:[{name:'أسود',hex:'#171615',image:'./aluminum-main.png'}],images:['./aluminum-main.png','./aluminum-gallery-1.png','./aluminum-gallery-2.png']},
  {id:2,name:'حافظة ماج‑سيف للبطاقات',image:'./magsafe-gallery-8.png',price:999,galleryProduct:true,magsafe:true,description:'حافظة بطاقات جلدية مغناطيسية تثبت على الهاتف.',colors:[{name:'أسود',hex:'#171615',image:'./magsafe-gallery-8.png'}],images:['./magsafe-gallery-8.png','./magsafe-main.png',...Array.from({length:7},(_,n)=>`./magsafe-gallery-${n+1}.png`)]},
- {id:3,name:'محفظة جلدية بجيب خارجي',image:'./pocket-black.png',price:199,galleryProduct:true,galleryFollowsColor:true,material:'جلد',eyebrow:'محفظة جلدية',description:'محفظة جلدية ثنائية الطي بجيب بطاقات خارجي سريع الوصول.',colors:[{name:'أسود',hex:'#171615',image:'./pocket-black.png'},{name:'بني',hex:'#6b3a28',image:'./pocket-brown.png'},{name:'عسلي',hex:'#a05a2b',image:'./pocket-tan.png'}],images:['./pocket-black.png','./pocket-brown.png','./pocket-tan.png','./pocket-inside.png']}
+ {id:3,name:'محفظة جلدية بجيب خارجي',image:'./pocket-black.png',price:199,galleryProduct:true,galleryFollowsColor:true,material:'جلد',eyebrow:'محفظة جلدية',description:'محفظة جلدية ثنائية الطي بجيب بطاقات خارجي سريع الوصول.',colors:[{name:'أسود',hex:'#171615',image:'./pocket-black.png'},{name:'بني',hex:'#6b3a28',image:'./pocket-brown.png'},{name:'عسلي',hex:'#a05a2b',image:'./pocket-tan.png'}],images:['./pocket-black.png','./pocket-brown.png','./pocket-tan.png','./pocket-inside.png']},
+ {id:4,name:'محفظة SANDOS جلدية بقفل كبس',image:'./wallet-02.png',price:199,material:'جلد',description:'محفظة جلدية سوداء من SANDOS بتصميم ثنائي الطي وقفل كبس.',images:['./wallet-02.png']},
+ {id:5,name:'محفظة SANDOS جلدية بطيّة مزدوجة',image:'./wallet-05.png',price:199,material:'جلد',description:'محفظة جلدية سوداء من SANDOS بتصميم ثنائي الطي وبفتحات بطاقات.',images:['./wallet-05.png']}
 ];
 const workshopProduct={id:'w',name:'محفظة SANDOS جلدية بنافذة هوية',price:227};
 const state={selected:0,cart:{},photo:null,workshopPhoto:null,workshopColor:'#181817',workshopWalletImage:'./custom-base-white-v3.png',workshopCartImages:{},toastTimer:null,productImageIndex:0,colors:{0:0,1:0,2:0}};
@@ -393,8 +401,9 @@ function productImage(p,colorIndex=currentColorIndex(p)){return p.galleryProduct
 function productDisplayName(p,colorIndex=currentColorIndex(p)){return p.galleryProduct?`${p.name} · ${(p.colors[colorIndex]||p.colors[0]).name}`:p.name}
 function renderGallery(){
   const rows=[products.slice(0,2),products.slice(2,4),products.slice(4,6)];
-  ['#rowA','#rowB','#rowC'].forEach((sel,r)=>{$(sel).innerHTML=rows[r].map(p=>{if(!p)return '<div class="spot shelf-space" aria-hidden="true"></div>';const label=productDisplayName(p),key=p.galleryProduct?`${p.id}:${currentColorIndex(p)}`:String(p.id),inCart=!!state.cart[key];return `<button class="spot" data-open="${p.id}" aria-label="${label}، ${priceText(p.price)}"><span class="wallet-view"><img src="${productImage(p)}" alt="${label}" draggable="false"></span><span class="product-chip"><span class="chip-name">${label}</span><span class="chip-price">${compactPriceText(p.price)}</span></span></button>`}).join('')});
+  ['#rowA','#rowB','#rowC'].forEach((sel,r)=>{$(sel).innerHTML=rows[r].map(p=>{if(!p)return '<div class="spot shelf-space" aria-hidden="true"></div>';const label=productDisplayName(p),key=p.galleryProduct?`${p.id}:${currentColorIndex(p)}`:String(p.id),inCart=!!state.cart[key];return `<button class="spot" data-open="${p.id}" aria-label="${label}، ${priceText(p.price)}"><span class="wallet-view"><img src="${productImage(p)}" alt="${label}" draggable="false"></span><span class="product-chip"><span class="chip-name">${label}</span><span class="chip-price">${compactPriceText(p.price)}</span></span><span class="cart-add${inCart?' in':''}" data-cart-toggle="${p.id}" role="button" tabindex="0" aria-label="${inCart?'إزالة من السلة':'أضف للسلة'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg></span></button>`}).join('')});
   document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>openProduct(Number(el.dataset.open))));
+  document.querySelectorAll('[data-cart-toggle]').forEach(el=>{const activate=e=>{e.preventDefault();e.stopPropagation();toggleGalleryCart(Number(el.dataset.cartToggle),el)};el.addEventListener('click',activate);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){activate(e)}})});
 }
 function updateCount(){if(countEl)countEl.textContent=Object.values(state.cart).reduce((a,b)=>a+b,0)}
 function openProduct(id){state.selected=id;state.photo=null;state.productImageIndex=0;renderProduct()}
@@ -438,7 +447,7 @@ function playCartFx(source,done){
   return source.__cartFx.play().then(finish,finish)
 }
 function buyNow(id,source){const r=addToCart(id,source);Promise.resolve(r).then(()=>setTimeout(()=>{closeModal();const nb=document.querySelector('.nav-btn[data-page="cart"]');if(nb)nb.click()},40))}
-function toggleGalleryCart(id,source){const p=products[id];if(!p||p.price==null)return;const key=p.galleryProduct?`${id}:${currentColorIndex(p)}`:String(id);if(state.cart[key]){delete state.cart[key];updateCount();renderGallery()}else{state.cart[key]=1;updateCount();playCartFx(source,renderGallery)}}
+function toggleGalleryCart(id,source){const p=products[id];if(!p||p.price==null)return;const key=p.galleryProduct?`${id}:${currentColorIndex(p)}`:String(id);if(state.cart[key]){delete state.cart[key];updateCount();renderGallery();showToast('اتشال من السلة')}else{state.cart[key]=1;updateCount();renderGallery();showToast('اتضاف للسلة')}}
 function addToCart(id,source,cartKey){const p=products[id];if(!p||p.price==null)return Promise.resolve();const key=cartKey||(p.galleryProduct?`${id}:${currentColorIndex(p)}`:String(id));state.cart[key]=(state.cart[key]||0)+1;updateCount();return playCartFx(source,closeModal)}
 function closeModal(){overlay.innerHTML=''}
 /* sheet drag-to-dismiss (mobile) */
