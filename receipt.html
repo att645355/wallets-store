@@ -503,9 +503,9 @@ function renderReceipt() {
     '<div class="r-top">' +
       '<div class="r-store"><span class="r-name">' + ORDER.store + '</span>' +
       '<span class="r-latin">' + ORDER.storeLatin + '</span></div>' +
-      '<span class="r-paid">' + ((ORDER.payment && ORDER.payment.method === 'cod') ? 'COD' : 'PAID') + '</span>' +
+      '<span class="r-paid">' + ((ORDER.payment && ORDER.payment.method === 'cod') ? 'عند الاستلام' : 'مدفوع') + '</span>' +
     '</div>' +
-    '<div class="r-meta"><span>رقم الطلب <b>' + ORDER.orderId + '</b></span><span>EGP</span></div>' +
+    '<div class="r-meta"><span>رقم الطلب <b>' + ORDER.orderId + '</b></span></div>' +
     '<div class="r-date">' + fmtDate(ORDER.date) + '</div>' +
     '<div class="r-total"><span class="num">' + money(total) + '</span><span class="cur">' + ORDER.currency + '</span></div>' +
     '<div class="r-items">' + rows + '</div>' +
@@ -804,8 +804,10 @@ function drawReceipt(ctx, paperH) {
   rr(ctx, bx, by, bw, bh, 4);
   ctx.fillStyle = 'rgba(223,183,121,.30)'; ctx.fill();
   ctx.strokeStyle = 'rgba(185,138,78,.45)'; ctx.lineWidth = 1; ctx.stroke();
-  ctx.fillStyle = '#6b3b22'; ctx.font = '700 10px ' + CFONT;
-  tracked(ctx, 'PAID', bx + bw / 2, by + 17, 1.6, 'center');
+  ctx.fillStyle = '#6b3b22'; ctx.font = '700 11px ' + CFONT;
+  ctx.direction = 'rtl'; ctx.textAlign = 'center';
+  ctx.fillText((ORDER.payment && ORDER.payment.method === 'cod') ? 'عند الاستلام' : 'مدفوع', bx + bw / 2, by + 17);
+  ctx.direction = 'ltr';
 
   y += 44;
   dashed(ctx, x0, x1, y);
@@ -817,11 +819,10 @@ function drawReceipt(ctx, paperH) {
   const iw = ctx.measureText(ORDER.orderId).width;
   ctx.fillText(ORDER.orderId, x1, y);
   ctx.font = '600 10px ' + CFONT; ctx.fillStyle = C_MUT;
-  tracked(ctx, 'ORDER', x1 - iw - 7, y, 1.7, 'right');
-
+  ctx.direction = 'rtl'; ctx.textAlign = 'right';
+  ctx.fillText('طلب', x1 - iw - 7, y);
   ctx.direction = 'ltr'; ctx.textAlign = 'left';
-  ctx.font = '600 10px ' + CFONT; ctx.fillStyle = C_MUT;
-  tracked(ctx, 'EGP', x0, y, 1.7, 'left');
+
 
   y += 18;
   ctx.direction = 'rtl'; ctx.textAlign = 'right';
