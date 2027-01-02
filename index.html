@@ -9,7 +9,7 @@
 :root{--ink:#f5eee2;--dark:#18120e;--wood:#6b3b22;--gold:#dfb779;--cream:#f6f0e7;--muted:#bdb2a5;--line:rgba(255,255,255,.14);--shadow:0 24px 80px rgba(0,0,0,.48)}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:"Noto Sans Arabic","Tahoma","Arial",sans-serif;background:#1b130f;color:var(--ink);-webkit-font-smoothing:antialiased}button,input{font:inherit}button{cursor:pointer}
 #app{height:100dvh;min-height:540px;position:relative;overflow:hidden;background:#211710}
-.scene{position:absolute;inset:0;background-image:linear-gradient(180deg,rgba(20,10,4,.30),rgba(16,9,5,.34) 60%,rgba(10,6,4,.55)),url('./images/wall-wood.png?v=3');background-size:cover;background-position:center center;transition:background-position .25s ease;isolation:isolate}
+.scene{position:absolute;inset:0;background-image:linear-gradient(180deg,rgba(20,10,4,.30),rgba(16,9,5,.34) 60%,rgba(10,6,4,.55)),url('./images/wall-wood.jpg?v=4');background-size:cover;background-position:center center;transition:background-position .25s ease;isolation:isolate}
 .scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 13%,rgba(255,205,137,.21),transparent 39%),linear-gradient(180deg,rgba(24,12,6,.05),transparent 36%,rgba(9,6,4,.12));pointer-events:none;z-index:1}
 .room-depth{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .room-wall{position:absolute;top:0;bottom:13%;width:6%;opacity:.6}
@@ -41,7 +41,7 @@
 .plus{width:29px;height:29px;min-width:29px;font-size:21px}
 .bottom-nav{position:absolute;z-index:6;bottom:18px;left:50%;transform:translateX(-50%);height:54px;min-width:440px;padding:5px;border:1px solid rgba(255,240,218,.17);border-radius:18px;background:rgba(23,16,12,.86);backdrop-filter:blur(16px);display:flex;align-items:center;gap:4px;box-shadow:0 12px 34px rgba(0,0,0,.35)}
 .nav-btn{border:0;color:#d9cbb9;background:transparent;border-radius:13px;min-width:102px;height:42px;padding:0 15px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:12px;transition:.18s}.nav-btn.active,.nav-btn:hover{background:rgba(236,215,185,.15);color:#fff4e3}.nav-icon{width:18px;height:18px;display:block}.cart-count{display:grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:20px;background:#d7ad73;color:#291a0e;font:700 10px Arial,sans-serif}
- .workshop-page{position:absolute;inset:0;z-index:4;overflow:hidden;background-image:linear-gradient(180deg,rgba(27,14,6,.06),rgba(16,9,5,.16) 76%,rgba(12,8,6,.68)),url('./images/wall-wood.png?v=3');background-size:cover;background-position:center center;isolation:isolate}
+ .workshop-page{position:absolute;inset:0;z-index:4;overflow:hidden;background-image:linear-gradient(180deg,rgba(27,14,6,.06),rgba(16,9,5,.16) 76%,rgba(12,8,6,.68)),url('./images/wall-wood.jpg?v=4');background-size:cover;background-position:center center;isolation:isolate}
 .workshop-page:before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 13%,rgba(255,205,137,.21),transparent 39%),linear-gradient(180deg,rgba(24,12,6,.05),transparent 36%,rgba(9,6,4,.12))}.workshop-page>*{z-index:1}
 .workshop-page[hidden]{display:none}.workshop-title{position:absolute;top:max(20px,env(safe-area-inset-top));right:70px;z-index:2;margin:0;color:#fff3df;font-size:clamp(20px,3vw,30px);font-weight:700;text-shadow:0 2px 14px rgba(0,0,0,.55)}
 .workshop-subtitle{position:absolute;top:clamp(58px,10vh,92px);right:70px;z-index:2;margin:0;color:rgba(255,243,223,.82);font-size:12px;text-shadow:0 2px 12px rgba(0,0,0,.55)}
@@ -386,13 +386,13 @@
       <section class="feed-sect" id="sectWallets" aria-label="محافظ">
         <div class="feed-head"><h2 class="feed-title">محافظ</h2><span class="feed-count" id="walletCount">٦</span><span class="feed-line" aria-hidden="true"></span><button class="feed-arrow" id="feedArrow" type="button" aria-label="روح لقسم اكسسوارات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
         <section class="gallery" id="gallery" aria-label="المحافظ">
-          <div class="row row-a" id="rowA"></div><div class="row row-b" id="rowB"></div><div class="row row-c" id="rowC"></div><img class="shelf-img s1" src="./images/shelf-1.png?v=3" alt="" aria-hidden="true" draggable="false"><img class="shelf-img s2" src="./images/shelf-2.png?v=3" alt="" aria-hidden="true" draggable="false"><img class="shelf-img s3" src="./images/shelf-3.png?v=3" alt="" aria-hidden="true" draggable="false">
+          <div class="row row-a" id="rowA"></div><div class="row row-b" id="rowB"></div><div class="row row-c" id="rowC"></div><img class="shelf-img s1" src="./images/shelf-1.webp?v=4" alt="" aria-hidden="true" draggable="false"><img class="shelf-img s2" src="./images/shelf-2.webp?v=4" alt="" aria-hidden="true" draggable="false"><img class="shelf-img s3" src="./images/shelf-3.webp?v=4" alt="" aria-hidden="true" draggable="false">
         </section>
       </section>
       <section class="feed-sect" id="sectAccess" aria-label="اكسسوارات">
         <div class="feed-head"><h2 class="feed-title">اكسسوارات</h2><span class="feed-count" id="accessCount">٠</span><span class="feed-line" aria-hidden="true"></span></div>
         <section class="gallery" id="accGallery" aria-label="الإكسسوارات">
-          <div class="row row-a" id="rowAcc"></div><div class="row row-b" id="rowAccB"></div><div class="row row-c" id="rowAccC"></div><img class="shelf-img s1" src="./images/shelf-1.png?v=3" alt="" aria-hidden="true" draggable="false"><img class="shelf-img s2" src="./images/shelf-2.png?v=3" alt="" aria-hidden="true" draggable="false"><img class="shelf-img s3" src="./images/shelf-3.png?v=3" alt="" aria-hidden="true" draggable="false">
+          <div class="row row-a" id="rowAcc"></div><div class="row row-b" id="rowAccB"></div><div class="row row-c" id="rowAccC"></div><img class="shelf-img s1" src="./images/shelf-1.webp?v=4" alt="" aria-hidden="true" draggable="false"><img class="shelf-img s2" src="./images/shelf-2.webp?v=4" alt="" aria-hidden="true" draggable="false"><img class="shelf-img s3" src="./images/shelf-3.webp?v=4" alt="" aria-hidden="true" draggable="false">
         </section>
       </section>
     </div>
