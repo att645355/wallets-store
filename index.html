@@ -20,7 +20,7 @@
 .room-floor{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,rgba(15,10,7,.04),rgba(20,13,9,.22) 22%,rgba(12,9,7,.74)),radial-gradient(ellipse at 50% 0,rgba(255,191,111,.18),transparent 65%);mix-blend-mode:screen;opacity:.68}
 .room-floor:after{content:"";position:absolute;inset:8% 14% 18%;background:repeating-linear-gradient(180deg,rgba(255,212,153,.08) 0 1px,transparent 1px 13px);filter:blur(4px);opacity:.55}
 .scene-label{position:absolute;top:18px;left:20px;direction:ltr;color:rgba(255,245,230,.94);font:600 10px/1.2 Arial,sans-serif;letter-spacing:.24em;z-index:5;text-shadow:0 2px 15px #24150e;background:rgba(23,14,9,.58);border:1px solid rgba(244,212,168,.18);border-radius:999px;padding:8px 11px;box-shadow:0 5px 18px rgba(0,0,0,.2)}
-.gallery{position:absolute;inset:58px 7% 104px;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:0;perspective:none}
+.gallery{position:relative;inset:auto;flex:1;min-height:0;margin:0 7%;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:0;perspective:none}
 .row{display:contents}
 .gallery:before{content:"";position:absolute;inset:0 -2%;z-index:0;pointer-events:none;background:linear-gradient(180deg,transparent calc(100% - 78px),rgba(255,196,132,.05) calc(100% - 68px),rgba(255,209,152,.16) calc(100% - 50px),rgba(201,138,86,.96) calc(100% - 38px),rgba(120,65,35,.98) calc(100% - 30px),rgba(52,28,16,.99) calc(100% - 22px),rgba(20,12,8,.9) calc(100% - 15px),transparent calc(100% - 12px));background-size:100% 33.3333%;background-repeat:repeat-y;filter:drop-shadow(0 8px 9px rgba(0,0,0,.45))}
 .shelf-space:before{display:none}.shelf-space{pointer-events:none}
@@ -94,7 +94,7 @@
 @media(max-width:680px){
 #app{min-height:0}.scene{background-position:center;background-size:auto 100%}.scene:before{background:radial-gradient(ellipse at 50% 7%,rgba(255,207,138,.14),transparent 32%),linear-gradient(180deg,rgba(24,12,6,.04),rgba(12,8,5,.16) 82%,rgba(10,7,5,.6))}.room-wall{width:12%;bottom:12%;opacity:.78}.room-wall.left{clip-path:polygon(0 0,100% 1%,100% 100%,0 100%);background:linear-gradient(90deg,rgba(202,167,119,.38),rgba(26,16,11,.65));box-shadow:inset -14px 0 24px rgba(0,0,0,.42)}.room-wall.right{clip-path:polygon(0 1%,100% 0,100% 100%,0 100%);background:linear-gradient(270deg,rgba(202,167,119,.34),rgba(26,16,11,.65));box-shadow:inset 14px 0 24px rgba(0,0,0,.42)}.room-ceiling{left:10%;right:10%;height:8%}.room-ceiling:after{top:10%;left:25%;right:25%;height:2px}.room-floor{height:15%;opacity:.82}
 .scene-label{top:max(12px,env(safe-area-inset-top));left:11px;font-size:9px;letter-spacing:.19em;padding:7px 9px}
-.gallery{inset:6% 3% 92px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+.gallery{margin:0 3%;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}.feed-sect{padding-bottom:92px}
 .gallery:before{inset:0 -3%;background-size:100% 33.3333%}
 .spot{padding:0 5px 38px;gap:5px}.spot:before{bottom:33px;left:20%;right:20%}
 .chip-name{font-size:13px;line-height:1.2}.chip-price{font-size:12px}
@@ -104,7 +104,7 @@
 .cart-panel{width:100vw;max-height:90dvh;min-height:390px;border-radius:23px 23px 0 0;padding:25px 19px max(18px,env(safe-area-inset-bottom))}.cart-title{font-size:19px;margin:4px 0 14px}.cart-row{grid-template-columns:62px 1fr auto;gap:9px;padding:8px}.cart-thumb{width:62px;height:50px}.cart-name{font-size:12px}.line-price{font-size:12px}.cart-total{padding:13px 0 10px}.cart-note{margin:6px 0 10px}.cart-actions{gap:7px}.cart-actions .primary,.cart-actions .secondary-wide{height:43px;font-size:11px}
 .toast{bottom:76px;font-size:11px;max-width:92vw;white-space:normal;text-align:center;width:max-content}
 }
-@media(max-width:380px){.chip-name{font-size:12px}.chip-price{font-size:11px}.gallery{inset-left:2%;inset-right:2%}.details{padding-left:17px;padding-right:17px}}
+@media(max-width:380px){.chip-name{font-size:12px}.chip-price{font-size:11px}.gallery{margin-left:2%;margin-right:2%}.feed-empty,.feed-head{margin-left:4%;margin-right:4%}.details{padding-left:17px;padding-right:17px}}
 .hfx-cartbtn{overflow:hidden!important;border-radius:inherit}
 *,*::before,*::after{border:0!important;outline:0!important}.workshop-swatch:focus-visible{outline:0!important}.nav-wicker{width:22px;height:18px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}.hfx-cartbtn .hfx-pill{background:linear-gradient(180deg,#9a744a,#4b321d)!important;box-shadow:0 8px 18px rgba(72,44,20,.32)!important}.hfx-cartbtn.is-done .hfx-pill{background:linear-gradient(180deg,#e7d4b2,#b48a58)!important;box-shadow:0 0 18px rgba(220,183,125,.35)!important}
 
@@ -335,6 +335,20 @@
 .ws-dot.on{box-shadow:0 0 0 2px #f6f1e9,0 0 0 3.5px #b98f5c}
 .ws-empty{margin:14px 0;font-size:12px;color:#8b7a66;text-align:center}
 .ws-note{margin:12px 0 0;font-size:11px;color:#8b7a66}
+
+/* home feed: sections محافظ / اكسسوارات */
+.home-feed{position:absolute;inset:58px 0 0;z-index:2;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:y proximity}
+.home-feed::-webkit-scrollbar{display:none}
+.feed-sect{display:flex;flex-direction:column;height:calc(100dvh - 58px);padding-bottom:104px;box-sizing:border-box;scroll-snap-align:start}
+.feed-head{display:flex;align-items:center;gap:9px;margin:0 7% 2px;min-height:22px}
+.feed-title{margin:0;font-size:12.5px;font-weight:700;line-height:1.2;color:#fff3df;letter-spacing:.02em;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.feed-count{font-size:10px;font-weight:700;line-height:1;color:rgba(255,236,208,.66);background:rgba(23,14,9,.5);border:1px solid rgba(244,212,168,.18);border-radius:999px;padding:4px 7px;box-shadow:0 3px 10px rgba(0,0,0,.22)}
+.feed-line{flex:1;height:1px;border-radius:1px;background:linear-gradient(90deg,rgba(255,214,160,.42),rgba(255,214,160,0))}
+.feed-empty{position:relative;flex:1;min-height:0;margin:0 7%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;padding-bottom:12%}
+.feed-empty-glow{position:absolute;left:-14%;right:-14%;top:46%;height:300px;transform:translateY(-50%);background:radial-gradient(ellipse at 50% 50%,rgba(255,205,140,.11),transparent 68%);pointer-events:none}
+.feed-empty-shelf{position:absolute;left:-2.5%;right:-2.5%;bottom:0;height:58px;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(255,209,152,.09) 48%,rgba(201,138,86,.55) 68%,rgba(52,28,16,.92) 84%,transparent);opacity:.75}
+.feed-empty-title{font-size:15px;font-weight:700;color:rgba(255,244,228,.88);text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.feed-empty-sub{font-size:11.5px;line-height:1.7;max-width:230px;color:rgba(255,238,215,.54)}
 </style>
 </head>
 <body>
@@ -343,9 +357,23 @@
     <div class="room-depth" aria-hidden="true"><div class="room-wall left"></div><div class="room-wall right"></div><div class="room-ceiling"></div><div class="room-floor"></div></div>
     <div class="scene-label">MAHFAZTY&nbsp; / &nbsp;SANDOS</div>
     <button class="acct-btn" id="acctBtn" aria-label="تسجيل الدخول"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></button>
-    <section class="gallery" id="gallery" aria-label="المحافظ">
-      <div class="row row-a" id="rowA"></div><div class="row row-b" id="rowB"></div><div class="row row-c" id="rowC"></div>
-    </section>
+    <div class="home-feed" id="homeFeed">
+      <section class="feed-sect" id="sectWallets" aria-label="محافظ">
+        <div class="feed-head"><h2 class="feed-title">محافظ</h2><span class="feed-count" id="walletCount">٦</span><span class="feed-line" aria-hidden="true"></span></div>
+        <section class="gallery" id="gallery" aria-label="المحافظ">
+          <div class="row row-a" id="rowA"></div><div class="row row-b" id="rowB"></div><div class="row row-c" id="rowC"></div>
+        </section>
+      </section>
+      <section class="feed-sect" id="sectAccess" aria-label="اكسسوارات">
+        <div class="feed-head"><h2 class="feed-title">اكسسوارات</h2><span class="feed-line" aria-hidden="true"></span></div>
+        <div class="feed-empty">
+          <span class="feed-empty-glow" aria-hidden="true"></span>
+          <span class="feed-empty-title">لسه مفيش إكسسوارات</span>
+          <span class="feed-empty-sub">أول ما توصل هتلاقيها هنا على نفس الرف.</span>
+          <span class="feed-empty-shelf" aria-hidden="true"></span>
+        </div>
+      </section>
+    </div>
   </main>
     <section class="workshop-page" id="workshopPage" aria-label="الورشة" hidden>
       <h1 class="workshop-title">الورشة</h1><p class="workshop-subtitle">اختَر لون الجلد. اضغط الصورة لتبديلها، واسحب أو كبّر لضبطها.</p><div class="workshop-menu"><button id="workshopMenuToggle" class="workshop-menu-toggle" type="button" aria-label="خيارات الورشة" aria-expanded="false">⋮</button><div id="workshopMenuItems" class="workshop-menu-items" hidden><button class="workshop-menu-item" id="shareWorkshopPhoto" type="button">شارك التصميم</button><button class="workshop-menu-item" id="saveWorkshopPhoto" type="button">حفظ معاينة الصورة</button></div></div>
@@ -457,7 +485,7 @@ function compactPriceText(n){return n==null?'قريبًا':priceText(n)}
 function currentColorIndex(p){return p.galleryProduct?Math.max(0,Math.min(state.colors[p.id]??0,p.colors.length-1)):0}
 function productImage(p,colorIndex=currentColorIndex(p)){return p.galleryProduct?(p.colors[colorIndex]||p.colors[0]).image:p.image}
 function productDisplayName(p,colorIndex=currentColorIndex(p)){return p.galleryProduct&&!p.noColor&&!p.hideColorName?`${p.name} · ${(p.colors[colorIndex]||p.colors[0]).name}`:p.name}
-function renderGallery(){
+function renderGallery(){const wc=document.getElementById('walletCount');if(wc)wc.textContent=products.filter(Boolean).length.toLocaleString('ar-EG');
   const rows=[products.slice(0,2),products.slice(2,4),products.slice(4,6)];
   ['#rowA','#rowB','#rowC'].forEach((sel,r)=>{$(sel).innerHTML=rows[r].map(p=>{if(!p)return '<div class="spot shelf-space" aria-hidden="true"></div>';const label=productDisplayName(p),key=p.galleryProduct?`${p.id}:${currentColorIndex(p)}`:String(p.id),inCart=!!state.cart[key];return `<button class="spot" data-open="${p.id}" aria-label="${label}، ${priceText(p.price)}"><span class="wallet-view"><img src="${p.shelfImage||productImage(p)}" alt="${label}" draggable="false" fetchpriority="high" decoding="async"></span><span class="product-chip"><span class="chip-name">${label}</span><span class="chip-price">${compactPriceText(p.price)}</span>${p.price==null?'':`<span class="plus hfx-light" data-cart-toggle="${p.id}" role="button" tabindex="0" aria-label="${inCart?'إزالة من السلة':'أضف للسلة'}">${inCart?'−':'+'}</span>`}</span></button>`}).join('')});
   document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>openProduct(Number(el.dataset.open))));
@@ -601,7 +629,7 @@ function renderOrderPanel(items,opts){
  const _list=overlay.querySelector('.cart-items-list');if(_list&&opts.scroll)_list.scrollTop=opts.scroll;
 }
 function showToast(msg){clearTimeout(state.toastTimer);$('#toastRoot').innerHTML=`<div class="toast">${msg}</div>`;state.toastTimer=setTimeout(()=>$('#toastRoot').innerHTML='',2200)}
-document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b));const page=b.dataset.page;const workshop=page==='workshop',wheel=page==='wheel';$('#workshopPage').hidden=!workshop;$('#wheelPage').hidden=!wheel;$('.scene').hidden=(workshop||wheel);if(page==='cart')renderCart();else closeModal();if(wheel&&window.MWHEEL)MWHEEL.open()});
+document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b));const page=b.dataset.page;const workshop=page==='workshop',wheel=page==='wheel';$('#workshopPage').hidden=!workshop;$('#wheelPage').hidden=!wheel;$('.scene').hidden=(workshop||wheel);if(page==='home'){const hf=$('#homeFeed');if(hf)hf.scrollTop=0}if(page==='cart')renderCart();else closeModal();if(wheel&&window.MWHEEL)MWHEEL.open()});
 renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if(qs.get('view')==='product')openProduct(Number(qs.get('product')||0));if(qs.get('view')==='cart'){state.cart={0:1,4:2};updateCount();renderCart()}if(qs.get('w')==='1'){document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));$('#workshopPage').hidden=true;$('#wheelPage').hidden=false;$('.scene').hidden=true;if(window.MWHEEL)MWHEEL.open()}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
