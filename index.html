@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content" />
 <meta name="theme-color" content="#24160f" />
-<title>MAHFAZTY — SANDOS</title>
+<title>طيفونة TAYFONA</title>
 <style>
 :root{--ink:#f5eee2;--dark:#18120e;--wood:#6b3b22;--gold:#dfb779;--cream:#f6f0e7;--muted:#bdb2a5;--line:rgba(255,255,255,.14);--shadow:0 24px 80px rgba(0,0,0,.48)}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:"Noto Sans Arabic","Tahoma","Arial",sans-serif;background:#1b130f;color:var(--ink);-webkit-font-smoothing:antialiased}button,input{font:inherit}button{cursor:pointer}
@@ -383,7 +383,7 @@
 </head>
 <body>
 <div id="app">
-  <main class="scene" aria-label="معرض محافظ MAHFAZTY">
+  <main class="scene" aria-label="معرض محافظ طيفونة">
     <button class="acct-btn" id="acctBtn" aria-label="تسجيل الدخول"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></button>
     <button class="acc-btn" id="accJump" type="button" aria-label="افتح صفحة اكسسوارات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5h17v3h-17z"/><path d="M5 11.5V20h14v-8.5"/><path d="M12 8.5V20"/><path d="M12 8.5S10.9 4 8.4 4a2.2 2.2 0 0 0 0 4.5z"/><path d="M12 8.5S13.1 4 15.6 4a2.2 2.2 0 0 1 0 4.5z"/></svg><span>اكسسوارات</span></button>
     <div class="home-feed" id="homeFeed">
@@ -560,16 +560,16 @@ function setupWorkshop(){
  $('#workshopAddToCart').onclick=e=>addWorkshopItem(e.currentTarget);
  $('#workshopBuyNow').onclick=e=>{const key='w:w-'+state.workshopColor.slice(1);state.workshopCartImages[key]=state.workshopWalletImage;closeModal();setTimeout(()=>renderDirectOrder(key),40)};
  function buildWorkshopPreview(done){if(!state.workshopPhoto){if(done)done(null);return}const base=new Image(),photo=new Image();base.onload=()=>{photo.onload=()=>{const c=document.createElement('canvas');c.width=base.naturalWidth;c.height=base.naturalHeight;const ctx=c.getContext('2d');ctx.drawImage(base,0,0);ctx.save();ctx.beginPath();ctx.moveTo(138,134);ctx.lineTo(390,134);ctx.lineTo(390,286);ctx.lineTo(204,286);ctx.lineTo(204,222);ctx.lineTo(138,222);ctx.closePath();ctx.clip();const x=138,y=134,w=252,h=152,scale=Math.max(w/photo.width,h/photo.height),factor=base.naturalWidth/wallet.getBoundingClientRect().width,dw=photo.width*scale,dh=photo.height*scale;ctx.drawImage(photo,x+(w-dw)/2+photoX*factor,y+(h-dh)/2+photoY*factor,dw,dh);ctx.restore();c.toBlob(blob=>{if(done)done(blob)},'image/png')};photo.onerror=()=>{if(done)done(null)};photo.src=state.workshopPhoto};base.onerror=()=>{if(done)done(null)};base.src=wallet.src}
- function downloadWorkshopPreview(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mahfazty-workshop.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+ function downloadWorkshopPreview(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tayfona-workshop.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
  function saveWorkshopPreview(){buildWorkshopPreview(blob=>{if(!blob)return;downloadWorkshopPreview(blob)})}
  function shareWorkshopPreview(){
    if(!state.workshopPhoto){showToast('حط صورتك جوه المحفظة الأول');return}
    buildWorkshopPreview(async blob=>{
      if(!blob){showToast('مقدرناش نجهّز الصورة، جرّب تاني');return}
-     const file=new File([blob],'mahfazty-workshop.png',{type:'image/png'}),link=location.origin+location.pathname,text='محفظتي من MAHFAZTY — صمّمها بنفسك: '+link;
+     const file=new File([blob],'tayfona-workshop.png',{type:'image/png'}),link=location.origin+location.pathname,text='طيفونة TAYFONA — صمّمها بنفسك: '+link;
      try{
-       if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'MAHFAZTY',text})}
-       else if(navigator.share){await navigator.share({title:'MAHFAZTY',text})}
+       if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'طيفونة TAYFONA',text})}
+       else if(navigator.share){await navigator.share({title:'طيفونة TAYFONA',text})}
        else{downloadWorkshopPreview(blob);showToast('الصورة اتحملت — ابعتها من معرض الصور')}
      }catch(err){if(err&&err.name==='AbortError')return;downloadWorkshopPreview(blob);showToast('المشاركة مش متاحة هنا — حمّلنا الصورة بدالها')}
    })
@@ -577,7 +577,7 @@ function setupWorkshop(){
 
 }
 function handlePhoto(e){const f=e.target.files&&e.target.files[0];if(!f||!f.type.startsWith('image/'))return;const rd=new FileReader();rd.onload=()=>{state.photo=rd.result;const el=$('#photoPreview');el.src=state.photo;el.classList.add('visible')};rd.readAsDataURL(f)}
-function savePhoto(){if(!state.photo)return;const base=new Image(),uploaded=new Image();base.onload=()=>{uploaded.onload=()=>{const c=document.createElement('canvas');c.width=base.naturalWidth;c.height=base.naturalHeight;const ctx=c.getContext('2d');ctx.drawImage(base,0,0);ctx.save();ctx.beginPath();ctx.moveTo(159,129);ctx.lineTo(394,127);ctx.lineTo(393,289);ctx.lineTo(158,291);ctx.closePath();ctx.clip();const x=158,y=129,w=236,h=162,scale=Math.max(w/uploaded.width,h/uploaded.height),dw=uploaded.width*scale,dh=uploaded.height*scale;ctx.drawImage(uploaded,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore();c.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mahfazty-preview.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png')};uploaded.src=state.photo};base.src='./custom-base-white-v3.png'}
+function savePhoto(){if(!state.photo)return;const base=new Image(),uploaded=new Image();base.onload=()=>{uploaded.onload=()=>{const c=document.createElement('canvas');c.width=base.naturalWidth;c.height=base.naturalHeight;const ctx=c.getContext('2d');ctx.drawImage(base,0,0);ctx.save();ctx.beginPath();ctx.moveTo(159,129);ctx.lineTo(394,127);ctx.lineTo(393,289);ctx.lineTo(158,291);ctx.closePath();ctx.clip();const x=158,y=129,w=236,h=162,scale=Math.max(w/uploaded.width,h/uploaded.height),dw=uploaded.width*scale,dh=uploaded.height*scale;ctx.drawImage(uploaded,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore();c.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tayfona-preview.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png')};uploaded.src=state.photo};base.src='./custom-base-white-v3.png'}
 function playCartFx(source,done){
   const finish=()=>{if(done)done()};
   if(!source||!window.HFX){finish();return Promise.resolve()}
@@ -638,8 +638,8 @@ function cartItemFromKey(key,q){const [rawId,rawColor]=key.split(':');const p=ra
 /* ===== orders + receipt ===== */
 function orderStore(){try{return JSON.parse(localStorage.getItem('mhz_orders')||'[]')}catch(_){return[]}}
 function saveOrder(o){const all=orderStore();all.unshift(o);try{localStorage.setItem('mhz_orders',JSON.stringify(all.slice(0,50)))}catch(_){}}
-function nextOrderId(){const y=new Date().getFullYear();const n=orderStore().filter(o=>String(o.orderId).includes('-'+y+'-')).length+1;return 'MHZ-'+y+'-'+String(n).padStart(4,'0')}
-function buildOrder(items){return {orderId:nextOrderId(),date:new Date().toISOString(),store:'محفظتي',storeLatin:'MAHFAZTY',currency:'ج.م',taxRate:0,items:items.map(it=>({name:it.displayName||it.p.shelfName||it.p.name,price:(it.price!=null?it.price:it.p.price),qty:(it.q!=null?it.q:(it.qty||1))}))}}
+function nextOrderId(){const y=new Date().getFullYear();const n=orderStore().filter(o=>String(o.orderId).includes('-'+y+'-')).length+1;return 'TYF-'+y+'-'+String(n).padStart(4,'0')}
+function buildOrder(items){return {orderId:nextOrderId(),date:new Date().toISOString(),store:'طيفونة',storeLatin:'TAYFONA',currency:'ج.م',taxRate:0,items:items.map(it=>({name:it.displayName||it.p.shelfName||it.p.name,price:(it.price!=null?it.price:it.p.price),qty:(it.q!=null?it.q:(it.qty||1))}))}}
 function showReceipt(ord){
   let layer=document.getElementById('receiptLayer');
   if(!layer){
@@ -688,9 +688,9 @@ renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if
 (function(){
   const SB_URL = 'https://tjphvmeoqbbxmwlgqxzr.supabase.co';
   const SB_KEY = 'sb_publishable_918gXScUTPWM1NaQKl4Tnw_0beZqP5T';
-  const SITE = 'mahfazty';
-  const LS_SESS = 'mahfazty-wheel';
-  const LS_COUP = 'mahfazty-wheel-coupon';
+  const SITE = 'tayfona';
+  const LS_SESS = 'tayfona-wheel';
+  const LS_COUP = 'tayfona-wheel-coupon';
   const PRIZES = [
     { id:'p10',  label:'خصم ١٠٪',    c:'#ecdcc0', ink:'#3a2318' },
     { id:'p50',  label:'خصم ٥٠٪',    c:'#6b3b22', ink:'#fff3df' },
