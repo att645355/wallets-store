@@ -231,6 +231,9 @@
 .acct-btn{position:absolute;z-index:6;top:max(12px,env(safe-area-inset-top));right:14px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:rgba(23,14,9,.58);color:#fff3df;box-shadow:0 5px 18px rgba(0,0,0,.28)}
 .acct-btn svg{width:19px;height:19px}
 .acct-btn.on{background:rgba(223,183,121,.92);color:#2a1a0e}
+.acc-btn{position:absolute;z-index:6;top:max(12px,env(safe-area-inset-top));left:14px;height:38px;display:flex;align-items:center;gap:7px;padding:0 13px;border:0;border-radius:999px;background:rgba(23,14,9,.58);color:#fff3df;box-shadow:0 5px 18px rgba(0,0,0,.28);font:600 11.5px/1 Arial,sans-serif;cursor:pointer;transition:background .18s ease,color .18s ease}
+.acc-btn:active{background:rgba(223,183,121,.92);color:#2a1a0e}
+.acc-btn svg{width:15px;height:15px;flex:none}
 .login-panel{width:min(880px,94vw);max-height:min(640px,90dvh);background:linear-gradient(165deg,#fbf6ec,#efe5d4);color:#2f241a;border-radius:26px;padding:26px 26px 22px;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;direction:rtl;box-shadow:var(--shadow);animation:rise .22s ease;position:relative}
 .login-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:30px 0 6px}
 .lock-wrap{position:relative;width:230px;height:272px;display:grid;place-items:end center}
@@ -308,6 +311,7 @@
  .login-panel.kbd .lock-state{display:none}
  .login-panel.kbd .login-form{gap:7px}
  .acct-btn{top:max(10px,env(safe-area-inset-top));right:11px;width:34px;height:34px}
+ .acc-btn{top:max(10px,env(safe-area-inset-top));left:11px;height:34px;padding:0 11px;font-size:11px;gap:6px}
 }
 
 /* workshop wallet search */
@@ -371,6 +375,7 @@
 <div id="app">
   <main class="scene" aria-label="معرض محافظ MAHFAZTY">
     <button class="acct-btn" id="acctBtn" aria-label="تسجيل الدخول"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></button>
+    <button class="acc-btn" id="accJump" type="button" aria-label="افتح صفحة اكسسوارات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5h17v3h-17z"/><path d="M5 11.5V20h14v-8.5"/><path d="M12 8.5V20"/><path d="M12 8.5S10.9 4 8.4 4a2.2 2.2 0 0 0 0 4.5z"/><path d="M12 8.5S13.1 4 15.6 4a2.2 2.2 0 0 1 0 4.5z"/></svg><span>اكسسوارات</span></button>
     <div class="home-feed" id="homeFeed">
       <section class="feed-sect" id="sectWallets" aria-label="محافظ">
         <div class="feed-head"><h2 class="feed-title">محافظ</h2><span class="feed-count" id="walletCount">٦</span><span class="feed-line" aria-hidden="true"></span><button class="feed-arrow" id="feedArrow" type="button" aria-label="روح لقسم اكسسوارات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
@@ -640,7 +645,7 @@ function renderOrderPanel(items,opts){
 function legacyCopy(text,done){try{const ta=document.createElement('textarea');ta.value=text;ta.contentEditable='true';ta.readOnly=false;ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;outline:0;background:transparent;opacity:0;font-size:12px;z-index:-1';document.body.appendChild(ta);const sel=window.getSelection();const saved=sel&&sel.rangeCount?sel.getRangeAt(0):null;ta.focus();const r=document.createRange();r.selectNodeContents(ta);if(sel){sel.removeAllRanges();sel.addRange(r)}try{ta.setSelectionRange(0,text.length)}catch(e){}let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(saved&&sel){sel.removeAllRanges();sel.addRange(saved)}document.body.removeChild(ta);if(ok)done();else showToast('مش قادر ينسخ')}catch(e){showToast('مش قادر ينسخ')}}
 function showToast(msg){clearTimeout(state.toastTimer);$('#toastRoot').innerHTML=`<div class="toast">${msg}</div>`;state.toastTimer=setTimeout(()=>$('#toastRoot').innerHTML='',2200)}
 document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b));const page=b.dataset.page;const workshop=page==='workshop',wheel=page==='wheel';$('#workshopPage').hidden=!workshop;$('#wheelPage').hidden=!wheel;$('.scene').hidden=(workshop||wheel);if(page==='home'){const hf=$('#homeFeed');if(hf)hf.scrollTop=0}if(page==='wallets'){const wl=document.getElementById('sectWallets');if(wl)wl.scrollIntoView({behavior:'smooth',block:'start'})}if(page==='cart')renderCart();else closeModal();if(wheel&&window.MWHEEL)MWHEEL.open()});
-const feedArrow=document.getElementById('feedArrow');if(feedArrow)feedArrow.onclick=()=>{const acc=document.getElementById('sectAccess');if(acc)acc.scrollIntoView({behavior:'smooth',block:'start'})};
+const goAccess=()=>{const home=document.querySelector('.nav-btn[data-page="home"]');if(home&&!home.classList.contains('active'))home.click();const hf=document.getElementById('homeFeed'),acc=document.getElementById('sectAccess');if(!hf||!acc)return;hf.style.scrollBehavior='auto';hf.scrollTo({top:acc.offsetTop,behavior:'auto'});hf.scrollTop=acc.offsetTop;};const feedArrow=document.getElementById('feedArrow');if(feedArrow)feedArrow.onclick=goAccess;const accJump=document.getElementById('accJump');if(accJump)accJump.onclick=goAccess;
 renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if(qs.get('view')==='product'){const pid=Number(qs.get('product')||0);const dnum=qs.get('design');if(dnum!==null&&products[pid])state.colors[pid]=Number(dnum)||0;openProduct(pid)}if(qs.get('view')==='cart'){state.cart={0:1,4:2};updateCount();renderCart()}if(qs.get('w')==='1'){document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));$('#workshopPage').hidden=true;$('#wheelPage').hidden=false;$('.scene').hidden=true;if(window.MWHEEL)MWHEEL.open()}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
