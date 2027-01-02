@@ -241,7 +241,7 @@ h1{
 .actions{
   direction:ltr;
   display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
-  gap:9px; margin-top:22px; min-height:44px;
+  gap:9px; margin-top:26px; min-height:44px;
 }
 
 .btn{
@@ -262,12 +262,12 @@ h1{
 .btn:active{transform:translateY(1px) scale(.99)}
 .btn:focus-visible{outline:2px solid rgba(185,138,78,.75); outline-offset:2px}
 
-.btn-tear{
+.btn-solid{
   color:#fff7ea; border:1px solid rgba(60,30,10,.28);
   background:linear-gradient(180deg,#8a5330,#6b3b22);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.24), 0 9px 18px -9px rgba(74,38,23,.6);
 }
-.btn-tear:hover{background:linear-gradient(180deg,#96603a,#7a4426)}
+.btn-solid:hover{background:linear-gradient(180deg,#96603a,#7a4426)}
 
 .spin{
   display:none; width:13px; height:13px; flex:none; border-radius:50%;
@@ -281,15 +281,19 @@ h1{
 
 /* ---------- states ---------- */
 .actions[data-state="idle"] #btnRe,
-.actions[data-state="idle"] #btnTear,
+.actions[data-state="idle"] #btnDownload,
 .actions[data-state="printing"] #btnRe,
-.actions[data-state="printing"] #btnTear,
+.actions[data-state="printing"] #btnDownload,
 .actions[data-state="done"] #btnPrint,
-.actions[data-state="tearing"] #btnPrint{display:none}
+.actions[data-state="done"] #btnDownload,
+.actions[data-state="tearing"] #btnPrint,
+.actions[data-state="tearing"] #btnDownload,
+.actions[data-state="torn"] #btnRe{display:none}
 
 .actions[data-state="tearing"] .btn{opacity:.4; pointer-events:none}
-.actions[data-state="done"] .btn{animation:pop .3s var(--ease) both}
-.actions[data-state="done"] #btnTear{animation-delay:.04s}
+.actions[data-state="done"] .btn,
+.actions[data-state="torn"] .btn{animation:pop .3s var(--ease) both}
+.actions[data-state="torn"] #btnDownload{animation-delay:.05s}
 @keyframes pop{from{opacity:0; transform:translateY(7px) scale(.96)}to{opacity:1; transform:none}}
 
 /* ---------- small screens ---------- */
@@ -361,7 +365,7 @@ h1{
   </section>
 
   <div class="actions" id="actions" data-state="idle">
-    <button class="btn btn-main" id="btnPrint" type="button">
+    <button class="btn btn-ghost" id="btnPrint" type="button">
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M7 9V4.5h10V9"/><path d="M7 17H5.2A2.2 2.2 0 0 1 3 14.8v-3.6A2.2 2.2 0 0 1 5.2 9h13.6A2.2 2.2 0 0 1 21 11.2v3.6A2.2 2.2 0 0 1 18.8 17H17"/><rect x="7" y="14" width="10" height="6.2" rx="1.3"/>
       </svg>
@@ -376,14 +380,11 @@ h1{
       <span class="lbl">Re-print receipt</span>
     </button>
 
-    <button class="btn btn-tear" id="btnTear" type="button">
+    <button class="btn btn-solid" id="btnDownload" type="button">
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M6 3h12v4.6l-1.9 1.6 1.9 1.7V21H6z" opacity=".0"/>
-        <path d="M6 3h12v3.4"/><path d="M6 21h12v-3.4"/>
-        <path d="M6 6.4l3 1.6-3 1.6 3 1.6-3 1.6 3 1.6-3 1.6"/>
-        <path d="M18 6.4l-3 1.6 3 1.6-3 1.6 3 1.6-3 1.6 3 1.6"/>
+        <path d="M12 3.5v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 17.5v1.6a1.4 1.4 0 0 0 1.4 1.4h12.2a1.4 1.4 0 0 0 1.4-1.4v-1.6"/>
       </svg>
-      <span class="lbl">Tear receipt</span>
+      <span class="lbl">Download receipt</span>
     </button>
   </div>
 </main>
@@ -478,11 +479,16 @@ function fmtDate(iso) {
 }
 
 /* =====================  totals  ===================== */
-function totals(){const subtotal=ORDER.items.reduce((s,it)=>s+it.price*it.qty,0);const tax=Math.round(subtotal*ORDER.taxRate*100)/100;const total=Math.round((subtotal+tax)*100)/100;return {subtotal,tax,total}}
+let subtotal = 0, tax = 0, total = 0;
+function recalc() {
+  subtotal = ORDER.items.reduce((s, it) => s + it.price * it.qty, 0);
+  tax      = Math.round(subtotal * ORDER.taxRate * 100) / 100;
+  total    = Math.round((subtotal + tax) * 100) / 100;
+}
 
 /* =====================  render receipt  ===================== */
 function renderReceipt() {
-  const {subtotal,tax,total} = totals();
+  recalc();
   const rows = ORDER.items.map(it => {
     const q = it.qty > 1 ? '<b>' + it.qty + '×</b> ' : '';
     return '<div class="r-row"><span class="n">' + q + it.name + '</span>' +
@@ -510,7 +516,6 @@ function renderReceipt() {
 }
 
 renderReceipt();
-window.addEventListener('message',function(e){var d=e.data||{};if(d&&d.type==='ORDER'&&d.order){Object.assign(ORDER,d.order);renderReceipt();setTimeout(function(){var b=document.getElementById('btnPrint');if(b)b.click()},320);}});
 
 
 /* =====================  spring printer  ===================== */
@@ -522,7 +527,7 @@ const printerEl = document.getElementById('printer');
 const actionsEl = document.getElementById('actions');
 const btnPrint  = document.getElementById('btnPrint');
 const btnRe     = document.getElementById('btnRe');
-const btnTear   = document.getElementById('btnTear');
+const btnDl     = document.getElementById('btnDownload');
 const subEl     = document.getElementById('sub');
 const lblPrint  = btnPrint.querySelector('.lbl');
 
@@ -537,6 +542,8 @@ let last = 0;
 let clock = 0;
 let printing = false;
 let tearing = false;
+let tearTimer = 0;
+let pngBlob = null;
 
 function measure() { H = paperEl.offsetHeight || bodyEl.offsetHeight; }
 
@@ -594,7 +601,8 @@ function kick() { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } }
 /* =====================  states  ===================== */
 const SUB_IDLE  = 'You’re all set. Now let the receipt roll!';
 const SUB_PRINT = 'Printing your receipt…';
-const SUB_DONE  = 'You’re all set. Tear it off or print it again.';
+const SUB_DONE  = 'You’re all set. Tearing it off…';
+const SUB_TORN  = 'Receipt torn off. Download it or print a fresh copy.';
 
 function parkSheet() {
   rollEl.style.overflow = 'hidden';
@@ -633,23 +641,26 @@ function finishPrint() {
   lblPrint.textContent = 'Print receipt';
   actionsEl.dataset.state = 'done';
   subEl.textContent = SUB_DONE;
+  clearTimeout(tearTimer);
+  tearTimer = setTimeout(tearReceipt, 1400);   // tears itself
 }
 
 function reprint() {
   if (printing || tearing) return;
+  clearTimeout(tearTimer);
   paperEl.getAnimations().forEach(a => a.cancel());
   actionsEl.dataset.state = 'idle';
   startPrint();
 }
 
 function tearReceipt() {
+  clearTimeout(tearTimer);
   if (printing || tearing) return;
   tearing = true;
   measure();
 
   actionsEl.dataset.state = 'tearing';
   printerEl.classList.add('is-tearing');
-  subEl.textContent = 'Receipt torn off.';
 
   const w = rollEl.offsetWidth;
   const h = H;
@@ -690,14 +701,251 @@ function resetAfterTear() {
   printing = false;
   measure();
   parkSheet();
-  actionsEl.dataset.state = 'idle';
-  subEl.textContent = SUB_IDLE;
+  actionsEl.dataset.state = 'torn';
+  subEl.textContent = SUB_TORN;
+  pngBlob = null;
+  setTimeout(function () { makePNG(function (b) { pngBlob = b; }); }, 60);
+}
+
+/* =====================  receipt -> PNG (canvas, no libraries)  ===================== */
+const PNG_SCALE = 3;
+const PW = 640;
+const EDGE = 26, PAD = 40;
+const C_INK = '#2b1b10', C_MUT = '#8b7a66', C_GOLD = '#b98a4e', C_LINE = 'rgba(107,59,34,.24)', C_PAPER = '#fffdf8';
+const CFONT = '-apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", "Noto Kufi Arabic", Tahoma, Arial, sans-serif';
+
+function rr(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function tracked(ctx, str, x, y, spacing, align) {
+  const chars = Array.from(str);
+  let w = 0;
+  for (let i = 0; i < chars.length; i++) w += ctx.measureText(chars[i]).width + spacing;
+  w -= spacing;
+  let cx = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
+  const prev = ctx.textAlign, prevDir = ctx.direction;
+  ctx.textAlign = 'left';
+  ctx.direction = 'ltr';
+  for (let i = 0; i < chars.length; i++) {
+    ctx.fillText(chars[i], cx, y);
+    cx += ctx.measureText(chars[i]).width + spacing;
+  }
+  ctx.textAlign = prev;
+  ctx.direction = prevDir;
+  return w;
+}
+
+function dashed(ctx, x0, x1, y) {
+  ctx.save();
+  ctx.strokeStyle = C_LINE; ctx.lineWidth = 1; ctx.setLineDash([3, 4]);
+  ctx.beginPath(); ctx.moveTo(x0, y + 0.5); ctx.lineTo(x1, y + 0.5); ctx.stroke();
+  ctx.restore();
+}
+
+function drawBarcode(ctx, text, x, y, w, h) {
+  const bits = code128bits(text);
+  const unit = w / bits.length;
+  ctx.fillStyle = '#241610';
+  for (let i = 0; i < bits.length;) {
+    if (bits[i] === '1') {
+      let j = i;
+      while (j < bits.length && bits[j] === '1') j++;
+      ctx.fillRect(x + i * unit, y, (j - i) * unit + 0.4, h);
+      i = j;
+    } else i++;
+  }
+}
+
+function drawReceipt(ctx, paperH) {
+  const x0 = EDGE + PAD, x1 = PW - EDGE - PAD;
+  let y = EDGE + PAD;
+
+  if (paperH) {
+    ctx.fillStyle = '#f2e9da';
+    ctx.fillRect(0, 0, PW, paperH + EDGE * 2);
+    ctx.save();
+    ctx.shadowColor = 'rgba(74,38,23,.20)';
+    ctx.shadowBlur = 22; ctx.shadowOffsetY = 10;
+    rr(ctx, EDGE, EDGE, PW - EDGE * 2, paperH, 7);
+    ctx.fillStyle = C_PAPER; ctx.fill();
+    ctx.restore();
+    ctx.save();
+    rr(ctx, EDGE, EDGE, PW - EDGE * 2, paperH, 7);
+    ctx.strokeStyle = 'rgba(107,59,34,.10)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.restore();
+  }
+
+  ctx.textBaseline = 'alphabetic';
+
+  y += 26;
+  ctx.direction = 'rtl'; ctx.textAlign = 'right';
+  ctx.fillStyle = C_INK; ctx.font = '700 25px ' + CFONT;
+  ctx.fillText(ORDER.store, x1, y);
+
+  ctx.font = '600 10px ' + CFONT; ctx.fillStyle = C_GOLD;
+  tracked(ctx, ORDER.storeLatin, x1, y + 25, 3.4, 'right');
+
+  const bw = 58, bh = 25, bx = x0, by = y - 18;
+  rr(ctx, bx, by, bw, bh, 4);
+  ctx.fillStyle = 'rgba(223,183,121,.30)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(185,138,78,.45)'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = '#6b3b22'; ctx.font = '700 10px ' + CFONT;
+  tracked(ctx, 'PAID', bx + bw / 2, by + 17, 1.6, 'center');
+
+  y += 44;
+  dashed(ctx, x0, x1, y);
+
+  y += 17;
+  ctx.direction = 'rtl'; ctx.textAlign = 'right';
+  ctx.font = '600 10px ' + CFONT; ctx.fillStyle = C_MUT;
+  ctx.font = '700 11px ' + CFONT; ctx.fillStyle = '#4a3423';
+  const iw = ctx.measureText(ORDER.orderId).width;
+  ctx.fillText(ORDER.orderId, x1, y);
+  ctx.font = '600 10px ' + CFONT; ctx.fillStyle = C_MUT;
+  tracked(ctx, 'ORDER', x1 - iw - 7, y, 1.7, 'right');
+
+  ctx.direction = 'ltr'; ctx.textAlign = 'left';
+  ctx.font = '600 10px ' + CFONT; ctx.fillStyle = C_MUT;
+  tracked(ctx, 'EGP', x0, y, 1.7, 'left');
+
+  y += 18;
+  ctx.direction = 'rtl'; ctx.textAlign = 'right';
+  ctx.font = '400 11px ' + CFONT; ctx.fillStyle = C_MUT;
+  ctx.fillText(fmtDate(ORDER.date), x1, y);
+
+  y += 40;
+  const numTxt = money(total);
+  ctx.font = '700 46px ' + CFONT;
+  const nw = ctx.measureText(numTxt).width;
+  ctx.font = '700 14px ' + CFONT;
+  const cwid = ctx.measureText(ORDER.currency).width;
+  const gx = (PW - (cwid + 9 + nw)) / 2;
+  ctx.direction = 'ltr'; ctx.textAlign = 'left';
+  ctx.fillStyle = C_GOLD; ctx.font = '700 14px ' + CFONT;
+  ctx.fillText(ORDER.currency, gx, y);
+  ctx.fillStyle = C_INK; ctx.font = '700 46px ' + CFONT;
+  ctx.fillText(numTxt, gx + cwid + 9, y);
+
+  y += 22;
+  dashed(ctx, x0, x1, y);
+
+  ctx.font = '400 13px ' + CFONT;
+  for (let i = 0; i < ORDER.items.length; i++) {
+    const it = ORDER.items[i];
+    y += 24;
+    ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillStyle = '#3a2a1c';
+    ctx.fillText((it.qty > 1 ? it.qty + '×  ' : '') + it.name, x1, y);
+    ctx.direction = 'ltr'; ctx.textAlign = 'left';
+    ctx.fillText(money(it.price * it.qty), x0, y);
+  }
+
+  y += 18;
+  dashed(ctx, x0, x1, y);
+
+  const sumRow = function (label, val) {
+    y += 21;
+    ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillStyle = C_MUT;
+    ctx.font = '600 10px ' + CFONT;
+    tracked(ctx, label, x1, y, 1.5, 'right');
+    ctx.direction = 'ltr'; ctx.textAlign = 'left'; ctx.fillStyle = '#6b5440';
+    ctx.font = '400 12px ' + CFONT;
+    ctx.fillText(val, x0, y);
+  };
+  sumRow('SUBTOTAL', money(subtotal));
+  sumRow('TAX (' + Math.round(ORDER.taxRate * 100) + '%)', money(tax));
+
+  y += 18;
+  dashed(ctx, x0, x1, y);
+
+  y += 22;
+  ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillStyle = C_INK;
+  ctx.font = '700 12px ' + CFONT;
+  tracked(ctx, 'TOTAL', x1, y, 1.8, 'right');
+  ctx.direction = 'ltr'; ctx.textAlign = 'left';
+  ctx.font = '700 14px ' + CFONT;
+  ctx.fillText(money(total), x0, y);
+
+  y += 34;
+  ctx.fillStyle = C_GOLD; ctx.font = '600 9px ' + CFONT;
+  tracked(ctx, 'HAVE A NICE DAY!', PW / 2, y, 3.2, 'center');
+
+  y += 20;
+  drawBarcode(ctx, ORDER.orderId, x0, y, x1 - x0, 82);
+  y += 82;
+
+  y += 18;
+  ctx.fillStyle = C_MUT; ctx.font = '600 9px ' + CFONT;
+  tracked(ctx, ORDER.orderId, PW / 2, y, 2.6, 'center');
+
+  y += 12;
+  return y;
+}
+
+function buildReceiptCanvas() {
+  const c = document.createElement('canvas');
+  c.width = PW * PNG_SCALE; c.height = 30;
+  let ctx = c.getContext('2d');
+  ctx.scale(PNG_SCALE, PNG_SCALE);
+  const bottom = drawReceipt(ctx);                 // measuring pass
+  const H = Math.ceil(bottom + EDGE);
+
+  c.width = PW * PNG_SCALE; c.height = H * PNG_SCALE;
+  ctx = c.getContext('2d');
+  ctx.scale(PNG_SCALE, PNG_SCALE);
+  drawReceipt(ctx, H - EDGE * 2);
+  return c;
+}
+
+function makePNG(cb) {
+  try {
+    const c = buildReceiptCanvas();
+    if (c.toBlob) c.toBlob(function (b) { cb(b); }, 'image/png');
+    else cb(null);
+  } catch (e) { cb(null); }
+}
+
+function saveBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.rel = 'noopener';
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { a.remove(); URL.revokeObjectURL(url); }, 5000);
+}
+
+function downloadReceipt() {
+  const name = 'mahfazty-receipt-' + ORDER.orderId + '.png';
+  const go = function (blob) {
+    if (!blob) return;
+    const touch = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (touch && navigator.canShare) {
+      try {
+        const file = new File([blob], name, { type: 'image/png' });
+        if (navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: 'Mahfazty receipt' })
+            .catch(function () { saveBlob(blob, name); });
+          return;
+        }
+      } catch (e) {}
+    }
+    saveBlob(blob, name);
+  };
+  if (pngBlob) return go(pngBlob);
+  makePNG(function (b) { pngBlob = b; go(b); });
 }
 
 /* =====================  wiring  ===================== */
 btnPrint.addEventListener('click', startPrint);
 btnRe.addEventListener('click', reprint);
-btnTear.addEventListener('click', tearReceipt);
+btnDl.addEventListener('click', downloadReceipt);
 
 let rt = 0;
 window.addEventListener('resize', function () {
@@ -710,12 +958,46 @@ window.addEventListener('resize', function () {
   }, 120);
 });
 
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(function () { measure(); makePNG(function (b) { pngBlob = b; }); });
+}
 measure();
 paint();
 
+/* ===== live order coming from the store page ===== */
+let pendingStart = 0;
+function applyOrder(o) {
+  if (!o || typeof o !== 'object') return;
+  ['orderId', 'date', 'store', 'storeLatin', 'currency', 'taxRate'].forEach(function (k) {
+    if (o[k] !== undefined && o[k] !== null) ORDER[k] = o[k];
+  });
+  if (Array.isArray(o.items) && o.items.length) {
+    ORDER.items = o.items.map(function (it) {
+      var q = it.qty != null ? it.qty : (it.q != null ? it.q : 1);
+      return { name: String(it.name || ''), price: Number(it.price) || 0, qty: Number(q) || 1 };
+    });
+  }
+  renderReceipt();
+  measure();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { measure(); makePNG(function (b) { pngBlob = b; }); });
+  }
+  clearTimeout(pendingStart);
+  pendingStart = setTimeout(function () {
+    if (!printing && !tearing) startPrint();
+  }, 380);
+}
+window.addEventListener('message', function (e) {
+  var d = e.data;
+  if (!d || d.type !== 'ORDER') return;
+  applyOrder(d.order || d);
+});
+if (window.parent && window.parent !== window) {
+  try { window.parent.postMessage({ type: 'RECEIPT_READY' }, '*'); } catch (_) {}
+}
+
 /* handy for demos / recording */
-window.receiptDemo = { print: startPrint, reprint: reprint, tear: tearReceipt, state: () => actionsEl.dataset.state };
+window.receiptDemo = { print: startPrint, reprint: reprint, tear: tearReceipt, download: downloadReceipt, png: buildReceiptCanvas, state: () => actionsEl.dataset.state };
 
 </script>
 </body>
