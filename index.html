@@ -439,6 +439,7 @@
     </div>
     <nav class="bottom-nav" aria-label="التنقل">
     <button class="nav-btn active" data-page="home" aria-label="الرئيسية"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></button>
+    <button class="nav-btn" data-page="access" aria-label="اكسسوارات"><span>اكسسوارات</span></button>
     <button class="nav-btn" data-page="workshop" aria-label="الورشة"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19h16M6 16l1-9h10l1 9M9 7V4h6v3M9 11h6"/></svg><span>الورشة</span></button>
     <button class="nav-btn" data-page="cart" aria-label="السلة"><span>السلة</span><span class="cart-count" id="count">0</span></button>
   </nav>
@@ -630,7 +631,7 @@ function renderOrderPanel(items,opts){
  const _list=overlay.querySelector('.cart-items-list');if(_list&&opts.scroll)_list.scrollTop=opts.scroll;
 }
 function showToast(msg){clearTimeout(state.toastTimer);$('#toastRoot').innerHTML=`<div class="toast">${msg}</div>`;state.toastTimer=setTimeout(()=>$('#toastRoot').innerHTML='',2200)}
-document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b));const page=b.dataset.page;const workshop=page==='workshop',wheel=page==='wheel';$('#workshopPage').hidden=!workshop;$('#wheelPage').hidden=!wheel;$('.scene').hidden=(workshop||wheel);if(page==='home'){const hf=$('#homeFeed');if(hf)hf.scrollTop=0}if(page==='cart')renderCart();else closeModal();if(wheel&&window.MWHEEL)MWHEEL.open()});
+document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b));const page=b.dataset.page;const workshop=page==='workshop',wheel=page==='wheel';$('#workshopPage').hidden=!workshop;$('#wheelPage').hidden=!wheel;$('.scene').hidden=(workshop||wheel);if(page==='home'){const hf=$('#homeFeed');if(hf)hf.scrollTop=0}if(page==='access'){const acc=document.getElementById('sectAccess');if(acc)acc.scrollIntoView({behavior:'smooth',block:'start'})}if(page==='cart')renderCart();else closeModal();if(wheel&&window.MWHEEL)MWHEEL.open()});
 renderGallery();setupWorkshop();const qs=new URLSearchParams(location.search);if(qs.get('view')==='product')openProduct(Number(qs.get('product')||0));if(qs.get('view')==='cart'){state.cart={0:1,4:2};updateCount();renderCart()}if(qs.get('w')==='1'){document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));$('#workshopPage').hidden=true;$('#wheelPage').hidden=false;$('.scene').hidden=true;if(window.MWHEEL)MWHEEL.open()}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
