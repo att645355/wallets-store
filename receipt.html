@@ -81,83 +81,129 @@ h1{
 .printer{
   position:relative; width:100%; margin-top:20px;
   display:flex; flex-direction:column; align-items:center;
-  perspective:900px;
 }
 
 .machine{
   position:relative; z-index:6;
   width:calc(var(--rw) + 34px); height:38px;
-  filter:drop-shadow(0 10px 16px rgba(74,38,23,.20));
+  will-change:transform;
+}
+.machine::after{
+  content:""; position:absolute; left:4%; right:4%; top:25px; height:18px; z-index:-1;
+  border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(74,38,23,.34), rgba(74,38,23,0) 70%);
+  filter:blur(3px);
 }
 
 .cyl{
-  position:absolute; left:8px; right:8px; top:0; height:27px;
-  border-radius:999px;
-  background:linear-gradient(180deg,#fff7ea 0%,#f3dcb6 12%,#e3bf8b 32%,#c8995d 56%,#8d6440 82%,#6b4728 100%);
+  position:absolute; left:0; right:0; top:0; height:30px; border-radius:999px;
+  background:linear-gradient(180deg,
+    #b98a55 0%, #e3c59a 5%, #fdf4e4 11%, #fffdf8 14%, #f4ddb9 22%,
+    #e0b988 32%, #c99c64 44%, #ae804b 56%, #946838 68%,
+    #7b5430 80%, #6b4726 90%, #8a6238 96%, #a87f4c 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.9),
-    inset 0 -2px 5px rgba(60,30,10,.38),
-    inset 0 0 0 1px rgba(120,80,40,.22);
+    inset 0 1px 0 rgba(255,255,255,.85),
+    inset 0 -1px 0 rgba(255,240,215,.5),
+    0 1px 1px rgba(74,38,23,.22),
+    0 7px 16px -9px rgba(74,38,23,.55);
 }
-
-.shine{
-  position:absolute; left:7%; right:7%; top:4px; height:7px; border-radius:999px;
-  background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.9) 28%, #fff 54%, rgba(255,255,255,0));
-  opacity:.92; filter:blur(.3px);
+.cyl::before{
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  background:linear-gradient(90deg,
+    rgba(58,30,10,.45) 0%, rgba(58,30,10,.12) 1.8%, rgba(58,30,10,0) 4.5%,
+    rgba(58,30,10,0) 95.5%, rgba(58,30,10,.12) 98.2%, rgba(58,30,10,.45) 100%);
+}
+.spec{
+  position:absolute; left:7%; right:7%; top:2px; height:5px; border-radius:999px;
+  background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.45) 24%, rgba(255,255,255,.75) 50%, rgba(255,255,255,.42) 76%, rgba(255,255,255,0));
+  filter:blur(1.4px);
+}
+.spec2{
+  position:absolute; left:14%; right:14%; bottom:3px; height:3px; border-radius:999px;
+  background:linear-gradient(90deg, rgba(255,246,228,0), rgba(255,246,228,.4) 40%, rgba(255,246,228,.14) 72%, rgba(255,246,228,0));
+  filter:blur(1.2px);
 }
 
 .slot{
-  position:absolute; left:14px; right:14px; top:23px; height:10px;
-  border-radius:0 0 5px 5px;
-  background:linear-gradient(180deg,#0d0805,#1d140c 60%,#2a1d12);
+  position:absolute; left:11px; right:11px; top:21px; height:13px; border-radius:2px 2px 6px 6px;
+  background:linear-gradient(180deg,#0a0603 0%,#1a110a 38%,#241a11 62%,#0a0603 100%);
   box-shadow:
-    inset 0 3px 4px rgba(0,0,0,.95),
-    inset 0 -1px 0 rgba(255,255,255,.16),
-    0 1px 0 rgba(255,255,255,.45);
+    inset 0 3px 5px rgba(0,0,0,.96),
+    inset 0 -1px 0 rgba(255,255,255,.10),
+    0 4px 9px -3px rgba(60,30,10,.42);
+}
+.slot::before{
+  content:""; position:absolute; left:2px; right:2px; top:-3.5px; height:4px; z-index:2;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='4'%3E%3Cpath d='M0 4L3 0L6 4Z' fill='%23181009'/%3E%3C/svg%3E");
+  background-size:6px 4px; background-repeat:repeat-x;
+  opacity:.88;
 }
 
-/* ---------- paper ---------- */
+/* ---------- paper window ---------- */
 .roll{
   position:relative; z-index:2;
-  width:var(--rw); margin-top:-7px;
-  display:flex; justify-content:center;
-}
-
-.paper{
-  position:relative; width:100%; height:0; overflow:hidden;
+  width:var(--rw); height:0; overflow:hidden;
+  margin-top:-8px;
+  border-radius:0 0 2px 2px;
   background:var(--paper);
-  border-radius:1px;
   transform-origin:50% 0;
   will-change:height,transform;
   box-shadow:
-    0 14px 26px -12px rgba(74,38,23,.34),
-    0 3px 8px -3px rgba(74,38,23,.16);
+    0 1px 2px rgba(74,38,23,.20),
+    0 8px 16px -8px rgba(74,38,23,.32),
+    0 24px 38px -18px rgba(74,38,23,.46);
+}
+.roll::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:22px; z-index:5;
+  background:linear-gradient(180deg, rgba(50,28,10,.26), rgba(50,28,10,.07) 45%, rgba(50,28,10,0));
+  pointer-events:none;
+}
+.roll::after{
+  content:""; position:absolute; inset:0; z-index:4; pointer-events:none;
+  background:linear-gradient(90deg,
+    rgba(74,38,23,.17), rgba(74,38,23,.05) 3%, rgba(255,255,255,.55) 6%, rgba(255,255,255,0) 13%,
+    rgba(255,255,255,0) 87%, rgba(255,255,255,.45) 94%, rgba(74,38,23,.05) 97%, rgba(74,38,23,.17));
 }
 
-.paper::before{
-  content:""; position:absolute; top:0; left:0; right:0; height:20px; z-index:3;
-  background:linear-gradient(180deg, rgba(56,32,12,.17), rgba(56,32,12,.04) 55%, rgba(56,32,12,0));
-  pointer-events:none;
+.paper{
+  position:absolute; top:0; left:0; right:0;
+  will-change:transform;
+  backface-visibility:hidden;
 }
 
 .paper-body{
-  position:absolute; top:0; left:0; right:0;
+  position:relative;
   padding:16px 17px 16px;
   background:var(--paper);
+  text-shadow:0 0 .34px rgba(43,27,16,.30);
+}
+
+.grain{
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+  opacity:.085; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:140px 140px;
+}
+
+.curl{
+  position:absolute; left:0; right:0; bottom:0; height:15px; z-index:6; pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,255,255,0), rgba(255,253,247,.5) 55%, rgba(255,255,255,.92));
+  opacity:.85;
 }
 
 .edge{
-  position:absolute; left:0; right:0; bottom:0; height:2px; z-index:4; opacity:0;
-  background:linear-gradient(90deg, rgba(223,183,121,0), #e8c48d 22%, #fff6e4 50%, #e8c48d 78%, rgba(223,183,121,0));
-  transition:opacity .18s linear;
+  position:absolute; left:0; right:0; bottom:0; height:2px; z-index:7; pointer-events:none;
+  background:linear-gradient(180deg, #fff, #f1e7d6 55%, #cbb698);
+  box-shadow:0 1px 2px rgba(74,38,23,.3);
 }
-
-.printer.is-printing .edge{opacity:1}
-.printer.is-printing .machine{animation:recoil .15s linear infinite}
-@keyframes recoil{0%,100%{transform:translateY(0)}50%{transform:translateY(.8px)}}
-.printer.is-printing .edge{animation:edge-pulse .55s ease-in-out infinite alternate}
-@keyframes edge-pulse{from{opacity:.35}to{opacity:1}}
-
+.printer.is-tearing .roll{background:transparent; box-shadow:none}
+.printer.is-tearing .roll::before,
+.printer.is-tearing .roll::after,
+.printer.is-tearing .curl,
+.printer.is-tearing .edge{opacity:0}
+.printer.is-tearing .roll{transition:box-shadow .12s linear}
+.printer.is-printing .edge{animation:edge-pulse .5s ease-in-out infinite alternate}
+@keyframes edge-pulse{from{opacity:.45}to{opacity:1}}
 
 /* ---------- receipt content ---------- */
 .r-top{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; padding-bottom:9px; border-bottom:1px dashed var(--line)}
@@ -299,16 +345,18 @@ h1{
   </header>
 
   <section class="printer" id="printer">
-    <div class="machine" aria-hidden="true">
-      <span class="cyl"><i class="shine"></i></span>
+    <div class="machine" id="machine" aria-hidden="true">
+      <span class="cyl"><i class="spec"></i><i class="spec2"></i></span>
       <span class="slot"></span>
     </div>
 
-    <div class="roll" id="roll">
-      <article class="paper" id="paper" aria-live="polite" aria-atomic="true">
+    <div class="roll" id="roll" aria-live="polite" aria-atomic="true">
+      <div class="paper" id="paper">
         <div class="paper-body" id="paperBody"></div>
-        <i class="edge" aria-hidden="true"></i>
-      </article>
+        <div class="grain" aria-hidden="true"></div>
+      </div>
+      <i class="curl" aria-hidden="true"></i>
+      <i class="edge" aria-hidden="true"></i>
     </div>
   </section>
 
@@ -469,6 +517,7 @@ window.addEventListener('message',function(e){var d=e.data||{};if(d&&d.type==='O
 const rollEl    = document.getElementById('roll');
 const paperEl   = document.getElementById('paper');
 const bodyEl    = document.getElementById('paperBody');
+const machineEl = document.getElementById('machine');
 const printerEl = document.getElementById('printer');
 const actionsEl = document.getElementById('actions');
 const btnPrint  = document.getElementById('btnPrint');
@@ -479,39 +528,55 @@ const lblPrint  = btnPrint.querySelector('.lbl');
 
 const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-let H = 0;          // full receipt height in px
-let p = 0;          // progress 0..1
-let v = 0;          // velocity
+let H = 0;            // full receipt height
+let p = 0;            // 0..1 progress (can overshoot a little)
+let v = 0;            // velocity
 let target = 0;
 let raf = 0;
 let last = 0;
+let clock = 0;
 let printing = false;
 let tearing = false;
 
-function measure() { H = bodyEl.offsetHeight; }
+function measure() { H = paperEl.offsetHeight || bodyEl.offsetHeight; }
 
 function paint() {
-  const h = Math.max(0, Math.min(1.03, p)) * H;
-  paperEl.style.height = h.toFixed(2) + 'px';
-  const tilt = Math.max(-2.4, Math.min(2.4, -v * 0.05)) * (1 - Math.min(1, p) * 0.35);
-  paperEl.style.transform = Math.abs(tilt) < 0.02 ? 'none' : 'rotate(' + tilt.toFixed(2) + 'deg)';
+  const pc = Math.max(0, Math.min(1, p));
+  const over = Math.max(0, p - 1);
+
+  rollEl.style.height = (pc * H).toFixed(2) + 'px';
+  paperEl.style.transform = 'translate3d(0,' + ((pc - 1) * H).toFixed(2) + 'px,0)';
+
+  // the sheet is fed out: bottom edge bounces a few px past full length, then settles
+  const sy = 1 + Math.min(0.05, over * 0.6);
+  const tilt = Math.max(-1.5, Math.min(1.5, -v * 0.03)) * (1 - pc * 0.4);
+  rollEl.style.transform =
+    'perspective(1500px) rotateX(' + (tilt * 0.6).toFixed(2) + 'deg)' +
+    ' rotate(' + tilt.toFixed(2) + 'deg) scaleY(' + sy.toFixed(4) + ')';
+
+  // machine buzz, driven by how fast the paper is feeding
+  const buzz = Math.min(1, Math.abs(v) * 1.6);
+  machineEl.style.transform = buzz > 0.02
+    ? 'translate3d(0,' + (Math.sin(clock * 0.075) * 0.6 * buzz).toFixed(2) + 'px,0)'
+    : 'none';
 }
 
 function loop(t) {
   if (!last) last = t;
   const dt = Math.min((t - last) / 1000, 0.032);
   last = t;
+  clock = t;
 
-  const K = 20, D = 6.4;
-  v += (-K * (p - target) - D * v) * dt;
+  const K = 20, D = 10.8, M = 2.2;            // heavier, slower spring
+  v += ((K * (target - p) - D * v) / M) * dt;
   p += v * dt;
 
   if (p < 0) { p = 0; v = 0; }
-  if (p > 1.04) { p = 1.04; v = 0; }
+  if (p > 1.05) { p = 1.05; v = 0; }
 
   paint();
 
-  const settled = Math.abs(v) < 0.05 && Math.abs(p - target) < 0.005;
+  const settled = Math.abs(v) < 0.035 && Math.abs(p - target) < 0.007;
   if (settled) {
     p = target;
     v = 0;
@@ -527,9 +592,17 @@ function loop(t) {
 function kick() { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } }
 
 /* =====================  states  ===================== */
-const SUB_IDLE = 'You’re all set. Now let the receipt roll!';
+const SUB_IDLE  = 'You’re all set. Now let the receipt roll!';
 const SUB_PRINT = 'Printing your receipt…';
-const SUB_DONE = 'You’re all set. Tear it off or print it again.';
+const SUB_DONE  = 'You’re all set. Tear it off or print it again.';
+
+function parkSheet() {
+  rollEl.style.overflow = 'hidden';
+  rollEl.style.height = '0px';
+  rollEl.style.transform = 'none';
+  paperEl.style.transform = 'translate3d(0,' + (-H) + 'px,0)';
+  machineEl.style.transform = 'none';
+}
 
 function startPrint() {
   if (printing || tearing) return;
@@ -538,9 +611,7 @@ function startPrint() {
 
   printing = true;
   p = 0; v = 0; target = 1;
-  paperEl.style.height = '0px';
-  paperEl.style.transform = 'none';
-  paperEl.style.opacity = '1';
+  parkSheet();
 
   printerEl.classList.add('is-printing');
   actionsEl.dataset.state = 'printing';
@@ -567,10 +638,6 @@ function finishPrint() {
 function reprint() {
   if (printing || tearing) return;
   paperEl.getAnimations().forEach(a => a.cancel());
-  paperEl.style.opacity = '1';
-  paperEl.style.height = '0px';
-  paperEl.style.transform = 'none';
-  p = 0; v = 0;
   actionsEl.dataset.state = 'idle';
   startPrint();
 }
@@ -581,26 +648,34 @@ function tearReceipt() {
   measure();
 
   actionsEl.dataset.state = 'tearing';
+  printerEl.classList.add('is-tearing');
   subEl.textContent = 'Receipt torn off.';
 
-  const w = paperEl.offsetWidth;
+  const w = rollEl.offsetWidth;
   const h = H;
 
-  if (REDUCE.matches) {
-    paperEl.style.height = '0px';
-    setTimeout(resetAfterTear, 200);
-    return;
-  }
+  rollEl.style.height = h + 'px';
+  rollEl.style.transform = 'none';
+  rollEl.style.overflow = 'visible';
+  paperEl.style.transform = 'translate3d(0,0,0)';
+  machineEl.style.transform = 'none';
+
+  if (REDUCE.matches) { setTimeout(resetAfterTear, 220); return; }
 
   const anim = paperEl.animate([
-    { transform: 'translate(0,0) rotate(0deg)', opacity: 1, offset: 0 },
-    { transform: 'translate(-2px,-12px) rotate(-2.5deg)', opacity: 1, offset: 0.14 },
-    { transform: 'translate(' + (w * 0.10) + 'px,' + (h * 0.55) + 'px) rotate(9deg)', opacity: 1, offset: 0.55 },
-    { transform: 'translate(' + (w * 0.62) + 'px,' + (h * 1.55) + 'px) rotate(30deg)', opacity: 0.55, offset: 0.88 },
-    { transform: 'translate(' + (w * 0.95) + 'px,' + (h * 2.05) + 'px) rotate(40deg)', opacity: 0, offset: 1 }
+    { transform: 'translate3d(0,0,0) rotate(0deg) rotateX(0deg)',
+      filter: 'drop-shadow(0 10px 12px rgba(74,38,23,.16))', opacity: 1, offset: 0 },
+    { transform: 'translate3d(-3px,-9px,0) rotate(-1.5deg) rotateX(-7deg)',
+      filter: 'drop-shadow(0 15px 18px rgba(74,38,23,.18))', opacity: 1, offset: 0.15 },
+    { transform: 'translate3d(-' + (w * 0.10) + 'px,' + (h * 0.34) + 'px,0) rotate(-9deg) rotateX(5deg)',
+      filter: 'drop-shadow(0 24px 24px rgba(74,38,23,.20))', opacity: 1, offset: 0.52 },
+    { transform: 'translate3d(-' + (w * 0.62) + 'px,' + (h * 1.15) + 'px,0) rotate(-25deg) rotateX(12deg)',
+      filter: 'drop-shadow(0 34px 32px rgba(74,38,23,.16))', opacity: 0.55, offset: 0.86 },
+    { transform: 'translate3d(-' + (w * 0.92) + 'px,' + (h * 1.62) + 'px,0) rotate(-33deg) rotateX(16deg)',
+      filter: 'drop-shadow(0 40px 38px rgba(74,38,23,.10))', opacity: 0, offset: 1 }
   ], {
-    duration: 1250,
-    easing: 'cubic-bezier(.36,.02,.62,1)',
+    duration: 1350,
+    easing: 'cubic-bezier(.34,.01,.63,1)',
     fill: 'forwards'
   });
 
@@ -609,12 +684,12 @@ function tearReceipt() {
 
 function resetAfterTear() {
   paperEl.getAnimations().forEach(a => a.cancel());
-  paperEl.style.opacity = '1';
-  paperEl.style.height = '0px';
-  paperEl.style.transform = 'none';
+  printerEl.classList.remove('is-tearing');
   p = 0; v = 0; target = 0;
   tearing = false;
   printing = false;
+  measure();
+  parkSheet();
   actionsEl.dataset.state = 'idle';
   subEl.textContent = SUB_IDLE;
 }
