@@ -20,11 +20,11 @@
 .room-floor{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,rgba(15,10,7,.04),rgba(20,13,9,.22) 22%,rgba(12,9,7,.74)),radial-gradient(ellipse at 50% 0,rgba(255,191,111,.18),transparent 65%);mix-blend-mode:screen;opacity:.68}
 .room-floor:after{content:"";position:absolute;inset:8% 14% 18%;background:repeating-linear-gradient(180deg,rgba(255,212,153,.08) 0 1px,transparent 1px 13px);filter:blur(4px);opacity:.55}
 .scene-label{position:absolute;top:18px;left:20px;direction:ltr;color:rgba(255,245,230,.94);font:600 10px/1.2 Arial,sans-serif;letter-spacing:.24em;z-index:5;text-shadow:0 2px 15px #24150e;background:rgba(23,14,9,.58);border:1px solid rgba(244,212,168,.18);border-radius:999px;padding:8px 11px;box-shadow:0 5px 18px rgba(0,0,0,.2)}
-.gallery{position:relative;inset:auto;flex:1;min-height:0;margin:0 7%;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:28.2% 27.3% 26.5%;gap:0;perspective:none;background:url(./images/shelf-wood.jpg?v=2) center top/100% 100% no-repeat}
+.gallery{position:relative;inset:auto;flex:1;min-height:0;margin:0 7%;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:30.5% 27.5% 26.3%;gap:0;perspective:none;background:url(./images/shelf-wood.jpg?v=2) center top/100% 100% no-repeat}
 .row{display:contents}
 .gallery:before{content:none}
 .shelf-space:before{display:none}.shelf-space{pointer-events:none}
-.spot{position:relative;z-index:1;height:100%;min-width:0;border:0;background:transparent;color:inherit;padding:0 8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;transition:transform .2s ease,filter .2s ease;overflow:visible;cursor:pointer}
+.spot{position:relative;z-index:1;height:100%;min-width:0;border:0;background:transparent;color:inherit;padding:0 8px 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;transition:transform .2s ease,filter .2s ease;overflow:visible;cursor:pointer}
 .spot:before{content:"";position:absolute;left:20%;right:20%;bottom:0px;height:8px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(6px);z-index:0}
 .spot:hover,.spot:focus-visible{transform:translateY(-4px);filter:brightness(1.06);outline:none}
 .wallet-view{position:relative;z-index:1;flex:1;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center;overflow:visible;filter:drop-shadow(0 12px 10px rgba(0,0,0,.42))}
@@ -100,7 +100,7 @@
 .scene-label{top:max(12px,env(safe-area-inset-top));left:11px;font-size:9px;letter-spacing:.19em;padding:7px 9px}
 .gallery{margin:0 3%;grid-template-columns:repeat(2,minmax(0,1fr))}.feed-sect{padding-bottom:92px}
 
-.spot{padding:5px 5px 4px;gap:4px}.spot:before{bottom:0px;left:20%;right:20%}
+.spot{padding:5px 5px 0;gap:4px}#rowB .spot,#rowC .spot{padding-top:24px}.spot:before{bottom:0px;left:20%;right:20%}
 .product-chip{min-height:0;row-gap:2px;grid-template-columns:minmax(0,1fr) 26px;grid-template-rows:auto auto;column-gap:5px;padding:0 2px 2px}
 .chip-name{grid-row:1;grid-column:1/3;display:block;font-size:12px;line-height:1.22;white-space:normal;overflow:visible;text-overflow:clip;-webkit-line-clamp:unset;-webkit-box-orient:unset;overflow-wrap:break-word;text-align:right}
 .chip-price{grid-row:2;grid-column:1;font-size:11px;line-height:1.1;justify-self:end;align-self:center}
