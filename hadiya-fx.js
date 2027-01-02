@@ -264,8 +264,8 @@
       /* body */
       '<rect x="4" y="10" width="164" height="90" rx="7" fill="#eaf4ff"/>' +
       '<g clip-path="url(#' + clip + ')"><rect x="4" y="84" width="164" height="16" fill="#ff2d84"/></g>' +
-      '<text x="15" y="51" font-size="16" font-weight="900" fill="#0a2a63" letter-spacing="0.7" style="direction:ltr;unicode-bidi:isolate" ' +
-        'font-family="Arial,Helvetica,sans-serif" transform="skewX(-7)">WEBLIX</text>' +
+      '<text x="15" y="51" font-size="12.5" font-weight="900" fill="#0a2a63" letter-spacing="0.7" style="direction:ltr;unicode-bidi:isolate" ' +
+        'font-family="Arial,Helvetica,sans-serif" transform="skewX(-7)">TAYFONA</text>' +
       '<rect x="15" y="58" width="62" height="5" rx="2.5" fill="#ff2d84"/>' +
       /* door */
       '<rect x="98" y="14" width="66" height="82" fill="#040a1e"/>' +

@@ -344,8 +344,8 @@ h1{
 <main class="stage">
   <header class="head">
     <p class="eyebrow">طيفونة <span>·</span> TAYFONA</p>
-    <h1>Payment Successful</h1>
-    <p class="sub" id="sub">You&rsquo;re all set. Now let the receipt roll!</p>
+    <h1>تم استلام طلبك</h1>
+    <p class="sub" id="sub">كل حاجة تمام، الإيصال بيطلع دلوقتي</p>
   </header>
 
   <section class="printer" id="printer">
@@ -369,7 +369,7 @@ h1{
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M7 9V4.5h10V9"/><path d="M7 17H5.2A2.2 2.2 0 0 1 3 14.8v-3.6A2.2 2.2 0 0 1 5.2 9h13.6A2.2 2.2 0 0 1 21 11.2v3.6A2.2 2.2 0 0 1 18.8 17H17"/><rect x="7" y="14" width="10" height="6.2" rx="1.3"/>
       </svg>
-      <span class="lbl">Print receipt</span>
+      <span class="lbl">طباعة الإيصال</span>
       <span class="spin" aria-hidden="true"></span>
     </button>
 
@@ -377,14 +377,14 @@ h1{
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4.5V10h-5.4"/>
       </svg>
-      <span class="lbl">Re-print receipt</span>
+      <span class="lbl">إعادة الطباعة</span>
     </button>
 
     <button class="btn btn-solid" id="btnDownload" type="button">
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 3.5v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 17.5v1.6a1.4 1.4 0 0 0 1.4 1.4h12.2a1.4 1.4 0 0 0 1.4-1.4v-1.6"/>
       </svg>
-      <span class="lbl">Download receipt</span>
+      <span class="lbl">تحميل الإيصال</span>
     </button>
   </div>
 </main>
@@ -399,7 +399,10 @@ const ORDER = {
   orderId:    'TYF-2027-0148',
   currency:   'ج.م',
   date:       '2027-01-02T04:05:00+02:00',
-  taxRate:    0.14,
+  taxRate:    0,
+  payment:    null,
+  customer:   null,
+  shippingFee: 0,
   items: [
     { name: 'محفظة VIOLA جلد طبيعي',            price: 999, qty: 1 },
     { name: 'حافظة بطاقات ألومنيوم · أسود',      price: 144, qty: 1 },
@@ -483,7 +486,8 @@ let subtotal = 0, tax = 0, total = 0;
 function recalc() {
   subtotal = ORDER.items.reduce((s, it) => s + it.price * it.qty, 0);
   tax      = Math.round(subtotal * ORDER.taxRate * 100) / 100;
-  total    = Math.round((subtotal + tax) * 100) / 100;
+  var ship = Number(ORDER.shippingFee) || 0;
+  total    = Math.round((subtotal + tax + ship) * 100) / 100;
 }
 
 /* =====================  render receipt  ===================== */
@@ -499,18 +503,21 @@ function renderReceipt() {
     '<div class="r-top">' +
       '<div class="r-store"><span class="r-name">' + ORDER.store + '</span>' +
       '<span class="r-latin">' + ORDER.storeLatin + '</span></div>' +
-      '<span class="r-paid">PAID</span>' +
+      '<span class="r-paid">' + ((ORDER.payment && ORDER.payment.method === 'cod') ? 'COD' : 'PAID') + '</span>' +
     '</div>' +
-    '<div class="r-meta"><span>ORDER <b>' + ORDER.orderId + '</b></span><span>EGP</span></div>' +
+    '<div class="r-meta"><span>رقم الطلب <b>' + ORDER.orderId + '</b></span><span>EGP</span></div>' +
     '<div class="r-date">' + fmtDate(ORDER.date) + '</div>' +
     '<div class="r-total"><span class="num">' + money(total) + '</span><span class="cur">' + ORDER.currency + '</span></div>' +
     '<div class="r-items">' + rows + '</div>' +
     '<div class="r-sums">' +
-      '<div class="r-row"><span>Subtotal</span><span class="p">' + money(subtotal) + '</span></div>' +
-      '<div class="r-row"><span>Tax (' + Math.round(ORDER.taxRate * 100) + '%)</span><span class="p">' + money(tax) + '</span></div>' +
+      '<div class="r-row"><span>المجموع</span><span class="p">' + money(subtotal) + '</span></div>' +
+      (Number(ORDER.shippingFee) ? '<div class="r-row"><span>الشحن' + (ORDER.payment && ORDER.payment.shipping ? ' · ' + ORDER.payment.shipping : '') + '</span><span class="p">' + money(Number(ORDER.shippingFee)) + '</span></div>' : '') +
+      (ORDER.taxRate ? '<div class="r-row"><span>ضريبة (' + Math.round(ORDER.taxRate * 100) + '%)</span><span class="p">' + money(tax) + '</span></div>' : '') +
     '</div>' +
-    '<div class="r-grand"><span>TOTAL</span><span class="p">' + money(total) + '</span></div>' +
-    '<div class="r-note">HAVE A NICE DAY!</div>' +
+    (ORDER.payment ? '<div class="r-row" style="border-top:1px dashed var(--line);padding-top:8px;margin-top:2px"><span>الدفع</span><span class="p">' + (ORDER.payment.methodName || ORDER.payment.method || '') + '</span></div>' : '') +
+    (ORDER.customer ? '<div class="r-row"><span>التسليم</span><span class="p">' + (ORDER.customer.name || '') + ' · ' + (ORDER.customer.phone || '') + '</span></div>' : '') +
+    '<div class="r-grand"><span>الإجمالي</span><span class="p">' + money(total) + '</span></div>' +
+    '<div class="r-note">يوم سعيد!</div>' +
     '<div class="r-code">' + barcodeSVG(ORDER.orderId) + '</div>' +
     '<div class="r-codestr">' + ORDER.orderId + '</div>';
 }
@@ -599,10 +606,10 @@ function loop(t) {
 function kick() { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } }
 
 /* =====================  states  ===================== */
-const SUB_IDLE  = 'You’re all set. Now let the receipt roll!';
-const SUB_PRINT = 'Printing your receipt…';
-const SUB_DONE  = 'You’re all set. Tearing it off…';
-const SUB_TORN  = 'Receipt torn off. Download it or print a fresh copy.';
+const SUB_IDLE  = 'كل حاجة تمام، الإيصال بيطلع دلوقتي';
+const SUB_PRINT = 'بيطبع الإيصال…';
+const SUB_DONE  = 'تمام، بنفصل الإيصال…';
+const SUB_TORN  = 'الإيصال اتفصل. حمّله أو اطبع نسخة تانية.';
 
 function parkSheet() {
   rollEl.style.overflow = 'hidden';
@@ -625,10 +632,10 @@ function startPrint() {
   actionsEl.dataset.state = 'printing';
   btnPrint.classList.add('is-busy');
   btnPrint.setAttribute('disabled', '');
-  lblPrint.textContent = 'Printing…';
+  lblPrint.textContent = 'بيطبع…';
   subEl.textContent = SUB_PRINT;
 
-  if (REDUCE.matches) { p = 1; paint(); finishPrint(); return; }
+  if (REDUCE.matches || (window.parent && window.parent !== window)) { p = 1; paint(); finishPrint(); return; }
   kick();
 }
 
@@ -638,11 +645,12 @@ function finishPrint() {
   printerEl.classList.remove('is-printing');
   btnPrint.classList.remove('is-busy');
   btnPrint.removeAttribute('disabled');
-  lblPrint.textContent = 'Print receipt';
+  lblPrint.textContent = 'طباعة الإيصال';
   actionsEl.dataset.state = 'done';
   subEl.textContent = SUB_DONE;
   clearTimeout(tearTimer);
-  tearTimer = setTimeout(tearReceipt, 1400);   // tears itself
+  // the receipt stays out — no auto-tear, so it is always readable/downloadable
+  subEl.textContent = 'الإيصال جاهز، اطبعه أو حمّله';
 }
 
 function reprint() {
@@ -968,7 +976,7 @@ paint();
 let pendingStart = 0;
 function applyOrder(o) {
   if (!o || typeof o !== 'object') return;
-  ['orderId', 'date', 'store', 'storeLatin', 'currency', 'taxRate'].forEach(function (k) {
+  ['orderId', 'date', 'store', 'storeLatin', 'currency', 'taxRate', 'payment', 'customer', 'shippingFee'].forEach(function (k) {
     if (o[k] !== undefined && o[k] !== null) ORDER[k] = o[k];
   });
   if (Array.isArray(o.items) && o.items.length) {
