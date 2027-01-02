@@ -471,14 +471,18 @@ function money(n) {
   return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+function arNum(x) {
+  return String(x).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; });
+}
+
 function fmtDate(iso) {
   const d = new Date(iso);
   let h = d.getHours();
   const suffix = h < 12 ? 'ص' : 'م';
   h = h % 12 || 12;
   const m = String(d.getMinutes()).padStart(2, '0');
-  return d.getDate() + ' ' + AR_MONTHS[d.getMonth()] + ' ' + d.getFullYear() +
-    ' · ' + String(h).padStart(2, '0') + ':' + m + ' ' + suffix;
+  return arNum(d.getDate() + ' ' + AR_MONTHS[d.getMonth()] + ' ' + d.getFullYear() +
+    ' · ' + String(h).padStart(2, '0') + ':' + m) + ' ' + suffix;
 }
 
 /* =====================  totals  ===================== */
