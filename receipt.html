@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2ea">
+<title>إيصال الدفع · محفظتي</title>
+<style>
+:root{
+  --wood:#6b3b22;
+  --wood-d:#4a2617;
+  --gold:#dfb779;
+  --gold-d:#b98a4e;
+  --cream:#f6f0e7;
+  --paper:#fffdf8;
+  --ink:#2b1b10;
+  --muted:#8b7a66;
+  --line:rgba(107,59,34,.16);
+  --rw:min(302px, calc(100vw - 52px));
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html,body{height:100%}
+
+body{
+  margin:0;
+  min-height:100dvh;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:clamp(16px, 5.2vh, 64px) 14px calc(18px + env(safe-area-inset-bottom));
+  background:radial-gradient(120% 62% at 50% -12%, #fffdf8 0%, #f8f3ea 44%, #efe6d7 100%);
+  color:var(--ink);
+  font-family:"Noto Sans Arabic","Noto Sans",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+
+.glow{
+  position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(58% 38% at 50% 6%, rgba(223,183,121,.26), rgba(223,183,121,0) 70%);
+}
+
+.stage{
+  position:relative; z-index:1;
+  margin:0 auto;
+  width:100%; max-width:420px;
+  display:flex; flex-direction:column; align-items:center;
+}
+
+/* ---------- header ---------- */
+.head{text-align:center; width:100%}
+
+.eyebrow{
+  margin:0 0 9px;
+  font-size:10px; letter-spacing:.26em; text-transform:uppercase;
+  color:#b09571; font-weight:600;
+}
+.eyebrow span{opacity:.55; margin:0 .25em}
+
+h1{
+  margin:0 0 7px;
+  font-size:clamp(21px,6.6vw,29px);
+  line-height:1.15;
+  font-weight:700;
+  letter-spacing:-.015em;
+  color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+
+.sub{
+  margin:0; font-size:clamp(11px,3.2vw,12.5px);
+  color:var(--muted); line-height:1.5;
+  unicode-bidi:plaintext;
+}
+
+/* ---------- printer ---------- */
+.printer{
+  position:relative; width:100%; margin-top:20px;
+  display:flex; flex-direction:column; align-items:center;
+  perspective:900px;
+}
+
+.machine{
+  position:relative; z-index:6;
+  width:calc(var(--rw) + 34px); height:38px;
+  filter:drop-shadow(0 10px 16px rgba(74,38,23,.20));
+}
+
+.cyl{
+  position:absolute; left:8px; right:8px; top:0; height:27px;
+  border-radius:999px;
+  background:linear-gradient(180deg,#fff7ea 0%,#f3dcb6 12%,#e3bf8b 32%,#c8995d 56%,#8d6440 82%,#6b4728 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    inset 0 -2px 5px rgba(60,30,10,.38),
+    inset 0 0 0 1px rgba(120,80,40,.22);
+}
+
+.shine{
+  position:absolute; left:7%; right:7%; top:4px; height:7px; border-radius:999px;
+  background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.9) 28%, #fff 54%, rgba(255,255,255,0));
+  opacity:.92; filter:blur(.3px);
+}
+
+.slot{
+  position:absolute; left:14px; right:14px; top:23px; height:10px;
+  border-radius:0 0 5px 5px;
+  background:linear-gradient(180deg,#0d0805,#1d140c 60%,#2a1d12);
+  box-shadow:
+    inset 0 3px 4px rgba(0,0,0,.95),
+    inset 0 -1px 0 rgba(255,255,255,.16),
+    0 1px 0 rgba(255,255,255,.45);
+}
+
+/* ---------- paper ---------- */
+.roll{
+  position:relative; z-index:2;
+  width:var(--rw); margin-top:-7px;
+  display:flex; justify-content:center;
+}
+
+.paper{
+  position:relative; width:100%; height:0; overflow:hidden;
+  background:var(--paper);
+  border-radius:1px;
+  transform-origin:50% 0;
+  will-change:height,transform;
+  box-shadow:
+    0 14px 26px -12px rgba(74,38,23,.34),
+    0 3px 8px -3px rgba(74,38,23,.16);
+}
+
+.paper::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:20px; z-index:3;
+  background:linear-gradient(180deg, rgba(56,32,12,.17), rgba(56,32,12,.04) 55%, rgba(56,32,12,0));
+  pointer-events:none;
+}
+
+.paper-body{
+  position:absolute; top:0; left:0; right:0;
+  padding:16px 17px 16px;
+  background:var(--paper);
+}
+
+.edge{
+  position:absolute; left:0; right:0; bottom:0; height:2px; z-index:4; opacity:0;
+  background:linear-gradient(90deg, rgba(223,183,121,0), #e8c48d 22%, #fff6e4 50%, #e8c48d 78%, rgba(223,183,121,0));
+  transition:opacity .18s linear;
+}
+
+.printer.is-printing .edge{opacity:1}
+.printer.is-printing .machine{animation:recoil .15s linear infinite}
+@keyframes recoil{0%,100%{transform:translateY(0)}50%{transform:translateY(.8px)}}
+.printer.is-printing .edge{animation:edge-pulse .55s ease-in-out infinite alternate}
+@keyframes edge-pulse{from{opacity:.35}to{opacity:1}}
+
+
+/* ---------- receipt content ---------- */
+.r-top{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; padding-bottom:9px; border-bottom:1px dashed var(--line)}
+.r-name{display:block; font-size:13.5px; font-weight:700; color:var(--ink); letter-spacing:.01em}
+.r-latin{display:block; font-size:7.5px; letter-spacing:.3em; color:#b09571; margin-top:3px; font-weight:600}
+.r-paid{font-size:8px; font-weight:700; letter-spacing:.18em; padding:4px 7px 3.5px; border-radius:4px; color:#6b3b22; background:rgba(223,183,121,.32); border:1px solid rgba(185,138,78,.42)}
+
+.r-meta{display:flex; justify-content:space-between; gap:8px; margin-top:9px; font-size:8.5px; letter-spacing:.12em; color:#a8937a; text-transform:uppercase}
+.r-meta b{color:#4a3423; font-weight:700; letter-spacing:.06em}
+.r-date{margin-top:4px; font-size:8.5px; color:#a8937a; letter-spacing:.02em}
+
+.r-total{display:flex; align-items:baseline; justify-content:center; gap:6px; margin:13px 0 0; padding-bottom:13px; border-bottom:1px dashed var(--line)}
+.r-total .num{font-size:28px; font-weight:700; letter-spacing:-.02em; color:var(--ink); font-variant-numeric:tabular-nums; font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.r-total .cur{font-size:10.5px; font-weight:700; color:#b98a4e; letter-spacing:.04em}
+
+.r-items{padding:11px 0 10px; border-bottom:1px dashed var(--line)}
+.r-row{display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:10.5px; line-height:1.45; padding:3px 0}
+.r-row .n{color:#3a2a1c; min-width:0; overflow-wrap:anywhere}
+.r-row .p{color:#3a2a1c; white-space:nowrap; font-variant-numeric:tabular-nums; letter-spacing:.01em}
+
+.r-sums{margin-top:10px; padding-bottom:10px; border-bottom:1px dashed var(--line)}
+.r-sums .r-row{font-size:9px; color:#9a8770; padding:2px 0; letter-spacing:.06em; text-transform:uppercase}
+.r-sums .p{letter-spacing:.02em; color:#6b5440}
+
+.r-grand{display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding-top:10px; font-size:10px; font-weight:700; letter-spacing:.14em; color:var(--ink); text-transform:uppercase}
+.r-grand .p{font-variant-numeric:tabular-nums; letter-spacing:.02em}
+
+.r-note{text-align:center; direction:ltr; unicode-bidi:plaintext; font-size:7.5px; letter-spacing:.26em; color:#b09571; margin:14px 0 10px; font-weight:600}
+
+.r-code{display:block; width:100%; height:44px; padding:0 6px}
+.r-code svg{display:block; width:100%; height:100%; shape-rendering:crispEdges}
+.r-codestr{text-align:center; font-size:7.5px; letter-spacing:.24em; color:#8b7a66; margin-top:7px; font-variant-numeric:tabular-nums; direction:ltr}
+
+/* ---------- actions ---------- */
+.actions{
+  direction:ltr;
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  gap:9px; margin-top:22px; min-height:44px;
+}
+
+.btn{
+  position:relative; display:inline-flex; align-items:center; gap:7px;
+  border:0; cursor:pointer; font:inherit; font-size:12.5px; font-weight:600;
+  padding:11px 15px; border-radius:12px; color:var(--wood);
+  background:transparent; -webkit-tap-highlight-color:transparent;
+  transition:transform .16s var(--ease), box-shadow .2s, background .2s, opacity .2s;
+}
+.btn .ic{width:15px; height:15px; flex:none; display:block}
+.btn .lbl{display:block; white-space:nowrap}
+
+.btn-main,.btn-ghost{
+  background:#fffdf9; border:1px solid rgba(107,59,34,.17);
+  box-shadow:inset 0 1px 0 #fff, 0 1px 2px rgba(74,38,23,.10), 0 7px 15px -9px rgba(74,38,23,.34);
+}
+.btn-main:hover,.btn-ghost:hover{background:#fff}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn:focus-visible{outline:2px solid rgba(185,138,78,.75); outline-offset:2px}
+
+.btn-tear{
+  color:#fff7ea; border:1px solid rgba(60,30,10,.28);
+  background:linear-gradient(180deg,#8a5330,#6b3b22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24), 0 9px 18px -9px rgba(74,38,23,.6);
+}
+.btn-tear:hover{background:linear-gradient(180deg,#96603a,#7a4426)}
+
+.spin{
+  display:none; width:13px; height:13px; flex:none; border-radius:50%;
+  border:1.6px solid rgba(107,59,34,.22); border-top-color:var(--wood);
+  animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn.is-busy .ic{display:none}
+.btn.is-busy .spin{display:block}
+.btn[disabled]{cursor:default}
+
+/* ---------- states ---------- */
+.actions[data-state="idle"] #btnRe,
+.actions[data-state="idle"] #btnTear,
+.actions[data-state="printing"] #btnRe,
+.actions[data-state="printing"] #btnTear,
+.actions[data-state="done"] #btnPrint,
+.actions[data-state="tearing"] #btnPrint{display:none}
+
+.actions[data-state="tearing"] .btn{opacity:.4; pointer-events:none}
+.actions[data-state="done"] .btn{animation:pop .3s var(--ease) both}
+.actions[data-state="done"] #btnTear{animation-delay:.04s}
+@keyframes pop{from{opacity:0; transform:translateY(7px) scale(.96)}to{opacity:1; transform:none}}
+
+/* ---------- small screens ---------- */
+@media (max-width:360px){
+  :root{--rw:calc(100vw - 44px)}
+  .paper-body{padding:13px 14px 14px}
+  .r-total .num{font-size:22px}
+  .r-total{margin:11px 0 0; padding-bottom:11px}
+  .r-name{font-size:12.5px}
+  .r-row{font-size:9.6px}
+  .r-items{padding:9px 0 8px}
+  .r-sums{margin-top:8px; padding-bottom:8px}
+  .r-grand{padding-top:8px; font-size:9.4px}
+  .r-note{margin:10px 0 7px}
+  .r-code{height:36px}
+  .r-codestr{margin-top:5px}
+  .btn{font-size:11.5px; padding:10px 12px; gap:6px; border-radius:11px}
+  .btn .ic{width:14px; height:14px}
+  .actions{gap:7px}
+  .machine{height:34px}
+  .cyl{height:24px}
+  .slot{top:20px; height:9px}
+}
+
+@media (max-height:720px){
+  .printer{margin-top:12px}
+  .actions{margin-top:14px}
+  h1{font-size:clamp(20px,6vw,25px)}
+  .paper-body{padding:13px 15px 14px}
+  .r-total{margin:10px 0 0; padding-bottom:10px}
+  .r-total .num{font-size:23px}
+  .r-items{padding:9px 0 8px}
+  .r-sums{margin-top:8px; padding-bottom:8px}
+  .r-note{margin:9px 0 6px}
+  .r-code{height:34px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .edge{animation:none !important}
+  .actions[data-state="done"] .btn{animation:none}
+}
+
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<main class="stage">
+  <header class="head">
+    <p class="eyebrow">محفظتي <span>·</span> MAHFAZTY</p>
+    <h1>Payment Successful</h1>
+    <p class="sub" id="sub">You&rsquo;re all set. Now let the receipt roll!</p>
+  </header>
+
+  <section class="printer" id="printer">
+    <div class="machine" aria-hidden="true">
+      <span class="cyl"><i class="shine"></i></span>
+      <span class="slot"></span>
+    </div>
+
+    <div class="roll" id="roll">
+      <article class="paper" id="paper" aria-live="polite" aria-atomic="true">
+        <div class="paper-body" id="paperBody"></div>
+        <i class="edge" aria-hidden="true"></i>
+      </article>
+    </div>
+  </section>
+
+  <div class="actions" id="actions" data-state="idle">
+    <button class="btn btn-main" id="btnPrint" type="button">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 9V4.5h10V9"/><path d="M7 17H5.2A2.2 2.2 0 0 1 3 14.8v-3.6A2.2 2.2 0 0 1 5.2 9h13.6A2.2 2.2 0 0 1 21 11.2v3.6A2.2 2.2 0 0 1 18.8 17H17"/><rect x="7" y="14" width="10" height="6.2" rx="1.3"/>
+      </svg>
+      <span class="lbl">Print receipt</span>
+      <span class="spin" aria-hidden="true"></span>
+    </button>
+
+    <button class="btn btn-ghost" id="btnRe" type="button">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4.5V10h-5.4"/>
+      </svg>
+      <span class="lbl">Re-print receipt</span>
+    </button>
+
+    <button class="btn btn-tear" id="btnTear" type="button">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 3h12v4.6l-1.9 1.6 1.9 1.7V21H6z" opacity=".0"/>
+        <path d="M6 3h12v3.4"/><path d="M6 21h12v-3.4"/>
+        <path d="M6 6.4l3 1.6-3 1.6 3 1.6-3 1.6 3 1.6-3 1.6"/>
+        <path d="M18 6.4l-3 1.6 3 1.6-3 1.6 3 1.6-3 1.6 3 1.6"/>
+      </svg>
+      <span class="lbl">Tear receipt</span>
+    </button>
+  </div>
+</main>
+
+<script>
+/* =======================================================================
+   ORDER — عدّل هنا فقط لتوصيل الطلب الحقيقي
+   ======================================================================= */
+const ORDER = {
+  store:      'محفظتي',
+  storeLatin: 'MAHFAZTY',
+  orderId:    'MHZ-2027-0148',
+  currency:   'ج.م',
+  date:       '2027-01-02T04:05:00+02:00',
+  taxRate:    0.14,
+  items: [
+    { name: 'محفظة VIOLA جلد طبيعي',            price: 999, qty: 1 },
+    { name: 'حافظة بطاقات ألومنيوم · أسود',      price: 144, qty: 1 },
+    { name: 'محفظة SANDOS جلدية بقفل كبس',       price: 199, qty: 1 }
+  ]
+};
+
+/* =====================  Code 128 (subset B)  ===================== */
+const C128 = (
+  '212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 ' +
+  '221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 ' +
+  '221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 ' +
+  '212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 ' +
+  '231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 ' +
+  '231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 ' +
+  '314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 ' +
+  '112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 ' +
+  '111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 ' +
+  '214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 ' +
+  '114131 311141 411131 211412 211214 211232 2331112'
+).split(' ');
+
+function code128bits(text) {
+  const codes = [104]; // START B
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    if (c < 32 || c > 126) throw new Error('Code128B: unsupported char');
+    codes.push(c - 32);
+  }
+  let sum = 104;
+  for (let i = 1; i < codes.length; i++) sum += codes[i] * i;
+  codes.push(sum % 103);
+  codes.push(106); // STOP
+
+  let bits = '';
+  for (let k = 0; k < codes.length; k++) {
+    const pat = C128[codes[k]];
+    for (let i = 0; i < pat.length; i++) {
+      bits += (i % 2 === 0 ? '1' : '0').repeat(pat.charCodeAt(i) - 48);
+    }
+  }
+  return bits;
+}
+
+function barcodeSVG(text) {
+  const bits = code128bits(text);
+  const w = bits.length;
+  let rects = '';
+  for (let i = 0; i < w; ) {
+    if (bits[i] === '1') {
+      let j = i;
+      while (j < w && bits[j] === '1') j++;
+      rects += '<rect x="' + i + '" y="0" width="' + (j - i) + '" height="100"/>';
+      i = j;
+    } else i++;
+  }
+  return '<svg viewBox="0 0 ' + w + ' 100" preserveAspectRatio="none" ' +
+    'xmlns="http://www.w3.org/2000/svg" role="img" aria-label="باركود الطلب ' + text + '">' +
+    '<g fill="#2b1b10">' + rects + '</g></svg>';
+}
+
+/* =====================  formatting  ===================== */
+const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+function money(n) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function fmtDate(iso) {
+  const d = new Date(iso);
+  let h = d.getHours();
+  const suffix = h < 12 ? 'ص' : 'م';
+  h = h % 12 || 12;
+  const m = String(d.getMinutes()).padStart(2, '0');
+  return d.getDate() + ' ' + AR_MONTHS[d.getMonth()] + ' ' + d.getFullYear() +
+    ' · ' + String(h).padStart(2, '0') + ':' + m + ' ' + suffix;
+}
+
+/* =====================  totals  ===================== */
+function totals(){const subtotal=ORDER.items.reduce((s,it)=>s+it.price*it.qty,0);const tax=Math.round(subtotal*ORDER.taxRate*100)/100;const total=Math.round((subtotal+tax)*100)/100;return {subtotal,tax,total}}
+
+/* =====================  render receipt  ===================== */
+function renderReceipt() {
+  const {subtotal,tax,total} = totals();
+  const rows = ORDER.items.map(it => {
+    const q = it.qty > 1 ? '<b>' + it.qty + '×</b> ' : '';
+    return '<div class="r-row"><span class="n">' + q + it.name + '</span>' +
+           '<span class="p">' + money(it.price * it.qty) + '</span></div>';
+  }).join('');
+
+  document.getElementById('paperBody').innerHTML =
+    '<div class="r-top">' +
+      '<div class="r-store"><span class="r-name">' + ORDER.store + '</span>' +
+      '<span class="r-latin">' + ORDER.storeLatin + '</span></div>' +
+      '<span class="r-paid">PAID</span>' +
+    '</div>' +
+    '<div class="r-meta"><span>ORDER <b>' + ORDER.orderId + '</b></span><span>EGP</span></div>' +
+    '<div class="r-date">' + fmtDate(ORDER.date) + '</div>' +
+    '<div class="r-total"><span class="num">' + money(total) + '</span><span class="cur">' + ORDER.currency + '</span></div>' +
+    '<div class="r-items">' + rows + '</div>' +
+    '<div class="r-sums">' +
+      '<div class="r-row"><span>Subtotal</span><span class="p">' + money(subtotal) + '</span></div>' +
+      '<div class="r-row"><span>Tax (' + Math.round(ORDER.taxRate * 100) + '%)</span><span class="p">' + money(tax) + '</span></div>' +
+    '</div>' +
+    '<div class="r-grand"><span>TOTAL</span><span class="p">' + money(total) + '</span></div>' +
+    '<div class="r-note">HAVE A NICE DAY!</div>' +
+    '<div class="r-code">' + barcodeSVG(ORDER.orderId) + '</div>' +
+    '<div class="r-codestr">' + ORDER.orderId + '</div>';
+}
+
+renderReceipt();
+window.addEventListener('message',function(e){var d=e.data||{};if(d&&d.type==='ORDER'&&d.order){Object.assign(ORDER,d.order);renderReceipt();setTimeout(function(){var b=document.getElementById('btnPrint');if(b)b.click()},320);}});
+
+
+/* =====================  spring printer  ===================== */
+const rollEl    = document.getElementById('roll');
+const paperEl   = document.getElementById('paper');
+const bodyEl    = document.getElementById('paperBody');
+const printerEl = document.getElementById('printer');
+const actionsEl = document.getElementById('actions');
+const btnPrint  = document.getElementById('btnPrint');
+const btnRe     = document.getElementById('btnRe');
+const btnTear   = document.getElementById('btnTear');
+const subEl     = document.getElementById('sub');
+const lblPrint  = btnPrint.querySelector('.lbl');
+
+const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+let H = 0;          // full receipt height in px
+let p = 0;          // progress 0..1
+let v = 0;          // velocity
+let target = 0;
+let raf = 0;
+let last = 0;
+let printing = false;
+let tearing = false;
+
+function measure() { H = bodyEl.offsetHeight; }
+
+function paint() {
+  const h = Math.max(0, Math.min(1.03, p)) * H;
+  paperEl.style.height = h.toFixed(2) + 'px';
+  const tilt = Math.max(-2.4, Math.min(2.4, -v * 0.05)) * (1 - Math.min(1, p) * 0.35);
+  paperEl.style.transform = Math.abs(tilt) < 0.02 ? 'none' : 'rotate(' + tilt.toFixed(2) + 'deg)';
+}
+
+function loop(t) {
+  if (!last) last = t;
+  const dt = Math.min((t - last) / 1000, 0.032);
+  last = t;
+
+  const K = 20, D = 6.4;
+  v += (-K * (p - target) - D * v) * dt;
+  p += v * dt;
+
+  if (p < 0) { p = 0; v = 0; }
+  if (p > 1.04) { p = 1.04; v = 0; }
+
+  paint();
+
+  const settled = Math.abs(v) < 0.05 && Math.abs(p - target) < 0.005;
+  if (settled) {
+    p = target;
+    v = 0;
+    last = 0;
+    raf = 0;
+    paint();
+    if (target === 1) finishPrint();
+    return;
+  }
+  raf = requestAnimationFrame(loop);
+}
+
+function kick() { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } }
+
+/* =====================  states  ===================== */
+const SUB_IDLE = 'You’re all set. Now let the receipt roll!';
+const SUB_PRINT = 'Printing your receipt…';
+const SUB_DONE = 'You’re all set. Tear it off or print it again.';
+
+function startPrint() {
+  if (printing || tearing) return;
+  measure();
+  if (!H) { setTimeout(startPrint, 80); return; }
+
+  printing = true;
+  p = 0; v = 0; target = 1;
+  paperEl.style.height = '0px';
+  paperEl.style.transform = 'none';
+  paperEl.style.opacity = '1';
+
+  printerEl.classList.add('is-printing');
+  actionsEl.dataset.state = 'printing';
+  btnPrint.classList.add('is-busy');
+  btnPrint.setAttribute('disabled', '');
+  lblPrint.textContent = 'Printing…';
+  subEl.textContent = SUB_PRINT;
+
+  if (REDUCE.matches) { p = 1; paint(); finishPrint(); return; }
+  kick();
+}
+
+function finishPrint() {
+  if (!printing) return;
+  printing = false;
+  printerEl.classList.remove('is-printing');
+  btnPrint.classList.remove('is-busy');
+  btnPrint.removeAttribute('disabled');
+  lblPrint.textContent = 'Print receipt';
+  actionsEl.dataset.state = 'done';
+  subEl.textContent = SUB_DONE;
+}
+
+function reprint() {
+  if (printing || tearing) return;
+  paperEl.getAnimations().forEach(a => a.cancel());
+  paperEl.style.opacity = '1';
+  paperEl.style.height = '0px';
+  paperEl.style.transform = 'none';
+  p = 0; v = 0;
+  actionsEl.dataset.state = 'idle';
+  startPrint();
+}
+
+function tearReceipt() {
+  if (printing || tearing) return;
+  tearing = true;
+  measure();
+
+  actionsEl.dataset.state = 'tearing';
+  subEl.textContent = 'Receipt torn off.';
+
+  const w = paperEl.offsetWidth;
+  const h = H;
+
+  if (REDUCE.matches) {
+    paperEl.style.height = '0px';
+    setTimeout(resetAfterTear, 200);
+    return;
+  }
+
+  const anim = paperEl.animate([
+    { transform: 'translate(0,0) rotate(0deg)', opacity: 1, offset: 0 },
+    { transform: 'translate(-2px,-12px) rotate(-2.5deg)', opacity: 1, offset: 0.14 },
+    { transform: 'translate(' + (w * 0.10) + 'px,' + (h * 0.55) + 'px) rotate(9deg)', opacity: 1, offset: 0.55 },
+    { transform: 'translate(' + (w * 0.62) + 'px,' + (h * 1.55) + 'px) rotate(30deg)', opacity: 0.55, offset: 0.88 },
+    { transform: 'translate(' + (w * 0.95) + 'px,' + (h * 2.05) + 'px) rotate(40deg)', opacity: 0, offset: 1 }
+  ], {
+    duration: 1250,
+    easing: 'cubic-bezier(.36,.02,.62,1)',
+    fill: 'forwards'
+  });
+
+  anim.onfinish = resetAfterTear;
+}
+
+function resetAfterTear() {
+  paperEl.getAnimations().forEach(a => a.cancel());
+  paperEl.style.opacity = '1';
+  paperEl.style.height = '0px';
+  paperEl.style.transform = 'none';
+  p = 0; v = 0; target = 0;
+  tearing = false;
+  printing = false;
+  actionsEl.dataset.state = 'idle';
+  subEl.textContent = SUB_IDLE;
+}
+
+/* =====================  wiring  ===================== */
+btnPrint.addEventListener('click', startPrint);
+btnRe.addEventListener('click', reprint);
+btnTear.addEventListener('click', tearReceipt);
+
+let rt = 0;
+window.addEventListener('resize', function () {
+  clearTimeout(rt);
+  rt = setTimeout(function () {
+    const wasFull = p > 0.99;
+    measure();
+    if (wasFull) { p = 1; target = 1; }
+    paint();
+  }, 120);
+});
+
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+measure();
+paint();
+
+/* handy for demos / recording */
+window.receiptDemo = { print: startPrint, reprint: reprint, tear: tearReceipt, state: () => actionsEl.dataset.state };
+
+</script>
+</body>
+</html>

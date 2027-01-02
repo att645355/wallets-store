@@ -631,6 +631,27 @@ function closeModal(){overlay.innerHTML=''}
   ov.addEventListener('touchend',end);ov.addEventListener('touchcancel',end);
 })();
 function cartItemFromKey(key,q){const [rawId,rawColor]=key.split(':');const p=rawId==='w'?workshopProduct:products[Number(rawId)],workshop=rawColor?.startsWith('w-'),hex=workshop?'#'+rawColor.slice(2):null,colorName=hex?({'#181817':'أسود','#805033':'بني','#ac6a3f':'عسلي','#2f4058':'كحلي','#485340':'زيتي','#6a2a36':'خمري'}[hex]||'مختار'):null,colorIndex=p.galleryProduct?Number(rawColor||0):currentColorIndex(p);return {p,q,key,price:p.sticker?((p.colors[colorIndex]||{}).price??p.price):undefined,image:workshop?(state.workshopCartImages[key]||'./custom-base-white-v3.png'):productImage(p,colorIndex),displayName:workshop?`${p.name} · ${colorName}`:(p.sticker?`${p.name} · ${(p.colors[colorIndex]||p.colors[0]).name}`:productDisplayName(p,colorIndex))}}
+
+/* ===== orders + receipt ===== */
+function orderStore(){try{return JSON.parse(localStorage.getItem('mhz_orders')||'[]')}catch(_){return[]}}
+function saveOrder(o){const all=orderStore();all.unshift(o);try{localStorage.setItem('mhz_orders',JSON.stringify(all.slice(0,50)))}catch(_){}}
+function nextOrderId(){const y=new Date().getFullYear();const n=orderStore().filter(o=>String(o.orderId).includes('-'+y+'-')).length+1;return 'MHZ-'+y+'-'+String(n).padStart(4,'0')}
+function buildOrder(items){return {orderId:nextOrderId(),date:new Date().toISOString(),store:'محفظتي',storeLatin:'MAHFAZTY',currency:'ج.م',taxRate:0,items:items.map(it=>({name:it.displayName||it.p.shelfName||it.p.name,price:(it.price!=null?it.price:it.p.price),qty:(it.q!=null?it.q:(it.qty||1))}))}}
+function showReceipt(ord){
+  let layer=document.getElementById('receiptLayer');
+  if(!layer){
+    layer=document.createElement('div');layer.id='receiptLayer';
+    layer.style.cssText='position:fixed;inset:0;z-index:9999;background:#f3ece1;display:flex;flex-direction:column';
+    layer.innerHTML='<div style="display:flex;justify-content:flex-start;padding:calc(env(safe-area-inset-top) + 10px) 14px 0"><button id="receiptClose" aria-label="إغلاق" style="width:34px;height:34px;border:0;border-radius:50%;background:rgba(41,27,16,.08);color:#2b1b10;font-size:18px;line-height:1">×</button></div><iframe id="receiptFrame" src="./receipt.html?v=1" style="flex:1;width:100%;border:0;background:#f3ece1"></iframe>';
+    document.body.appendChild(layer);
+    layer.querySelector('#receiptClose').onclick=()=>{layer.style.display='none'};
+  }
+  layer.style.display='flex';
+  const f=layer.querySelector('#receiptFrame');
+  const send=()=>{try{f.contentWindow.postMessage({type:'ORDER',order:{orderId:ord.orderId,date:ord.date,currency:ord.currency,taxRate:ord.taxRate,items:ord.items}},'*')}catch(_){}};
+  if(f.dataset.ready==='1')send(); else f.onload=()=>{f.dataset.ready='1';send()};
+}
+
 function renderCart(){
  const _prevList=overlay.querySelector('.cart-items-list');const _prevScroll=_prevList?_prevList.scrollTop:0;
  renderOrderPanel(Object.entries(state.cart).map(([key,q])=>cartItemFromKey(key,q)),{title:'سلة التسوق',aria:'سلة التسوق',editable:true,back:'متابعة التسوق',scroll:_prevScroll});
@@ -644,9 +665,10 @@ function renderOrderPanel(items,opts){
  const basket=items.map((item,i)=>{const pos=spots[i%spots.length];return `<article class="cart-basket-item" style="--x:${pos.x}%;--y:${pos.y}%;--w:${pos.w}%;--r:${pos.r}deg;--z:${i+1}"><img src="${item.image}" alt=""></article>`}).join('');
  const rows=items.map(item=>{const safe=item.key.replace(/"/g,'&quot;');return `<article class="cart-line"><img class="cart-line-thumb" src="${item.image}" alt=""><div class="cart-line-info"><div class="cart-line-name">${item.displayName}</div><div class="cart-line-price">${priceText(item.price??item.p.price)} للوحدة</div>${editable?`<div class="cart-line-controls"><button data-qty="-${safe}" aria-label="تقليل الكمية">−</button><span>${item.q}</span><button data-qty="+${safe}" aria-label="زيادة الكمية">+</button><button class="cart-remove" data-remove="${safe}">حذف</button></div>`:''}</div><div class="cart-line-total">${priceText((item.price??item.p.price)*item.q)}</div></article>`}).join('');
  const discount=mwdisc>0?`<div class="cart-total cart-disc"><span>خصم (${window.MWHEEL.code||''})</span><span>− ${priceText(mwdisc)}</span></div>`:'';
- overlay.innerHTML=`<div class="modal-layer cart-modal-layer full" id="modalLayer"><section class="cart-panel cart-woven" role="dialog" aria-modal="true" aria-label="${opts.aria}"><button class="close" id="closeModal" aria-label="إغلاق">×</button><h2 class="cart-title">${opts.title}</h2><div class="cart-stage"><img class="cart-tray" src="./wicker-tray.png" alt=""><div class="cart-basket-items">${basket}</div></div>${items.length?'<div class="cart-items-list" aria-label="منتجات الطلب">'+rows+'</div>':'<div class="cart-empty cart-empty-bare">السلة فارغة</div>'}<div class="cart-summary">${discount}${items.length?'<div class="cart-total"><span>'+(mwdisc>0?'الإجمالي بعد الخصم':'المجموع')+'</span>&nbsp;<span>'+priceText(total-mwdisc)+'</span></div>':''}<div class="cart-actions"><button class="primary" id="checkout" ${items.length?'':'disabled'}>إتمام الطلب</button><button class="secondary-wide" id="continue">${opts.back}</button></div></div></section></div>`;
+ overlay.innerHTML=`<div class="modal-layer cart-modal-layer full" id="modalLayer"><section class="cart-panel cart-woven" role="dialog" aria-modal="true" aria-label="${opts.aria}"><button class="close" id="closeModal" aria-label="إغلاق">×</button><h2 class="cart-title">${opts.title}</h2><div class="cart-stage"><img class="cart-tray" src="./wicker-tray.png" alt=""><div class="cart-basket-items">${basket}</div></div>${items.length?'<div class="cart-items-list" aria-label="منتجات الطلب">'+rows+'</div>':'<div class="cart-empty cart-empty-bare">السلة فارغة</div>'}<div class="cart-summary">${discount}${items.length?'<div class="cart-total"><span>'+(mwdisc>0?'الإجمالي بعد الخصم':'المجموع')+'</span>&nbsp;<span>'+priceText(total-mwdisc)+'</span></div>':''}<div class="cart-actions">${orderStore().length?'<button class="secondary-wide" id="reprint" type="button">إعادة طباعة آخر إيصال</button>':''}<button class="primary" id="checkout" ${items.length?'':'disabled'}>إتمام الطلب</button><button class="secondary-wide" id="continue">${opts.back}</button></div></div></section></div>`;
  $('#closeModal').onclick=closeModal;$('#modalLayer').addEventListener('click',e=>{if(e.target.id==='modalLayer')closeModal()});$('#continue').onclick=closeModal;
- const checkout=$('#checkout');if(window.HFX){const orderFx=window.HFX.order(checkout,'إتمام الطلب','الطلب غير مفعّل');checkout.onclick=()=>{if(items.length)orderFx.play()}}else checkout.onclick=()=>{};
+ const rp=$('#reprint');if(rp)rp.onclick=()=>{const last=orderStore()[0];if(last)showReceipt(last)};
+const checkout=$('#checkout');const placeOrder=()=>{const ord=buildOrder(items);saveOrder(ord);showReceipt(ord)};if(window.HFX){const orderFx=window.HFX.order(checkout,'إتمام الطلب','الطلب غير مفعّل');checkout.onclick=()=>{if(!items.length)return;orderFx.play().then(placeOrder)}}else checkout.onclick=()=>{if(items.length)placeOrder()};
  document.querySelectorAll('[data-qty]').forEach(b=>b.onclick=()=>{const action=b.dataset.qty,sign=action[0],key=action.slice(1);state.cart[key]=Math.max(0,(state.cart[key]||0)+(sign==='+'?1:-1));if(!state.cart[key])delete state.cart[key];updateCount();renderCart()});
  document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{delete state.cart[b.dataset.remove];updateCount();renderCart()});
  const _list=overlay.querySelector('.cart-items-list');if(_list&&opts.scroll)_list.scrollTop=opts.scroll;
