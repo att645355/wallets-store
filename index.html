@@ -9,7 +9,7 @@
 :root{--ink:#f5eee2;--dark:#18120e;--wood:#6b3b22;--gold:#dfb779;--cream:#f6f0e7;--muted:#bdb2a5;--line:rgba(255,255,255,.14);--shadow:0 24px 80px rgba(0,0,0,.48)}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:"Noto Sans Arabic","Tahoma","Arial",sans-serif;background:#1b130f;color:var(--ink);-webkit-font-smoothing:antialiased}button,input{font:inherit}button{cursor:pointer}
 #app{height:100dvh;min-height:540px;position:relative;overflow:hidden;background:#211710}
-.scene{position:absolute;inset:0;background-image:linear-gradient(180deg,rgba(20,10,4,.30),rgba(16,9,5,.34) 60%,rgba(10,6,4,.55)),url('./images/shelf-wood.jpg?v=2');background-size:cover;background-position:center center;transition:background-position .25s ease;isolation:isolate}
+.scene{position:absolute;inset:0;background-image:linear-gradient(180deg,rgba(20,10,4,.30),rgba(16,9,5,.34) 60%,rgba(10,6,4,.55)),url('./images/wall-wood.png?v=3');background-size:cover;background-position:center center;transition:background-position .25s ease;isolation:isolate}
 .scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 13%,rgba(255,205,137,.21),transparent 39%),linear-gradient(180deg,rgba(24,12,6,.05),transparent 36%,rgba(9,6,4,.12));pointer-events:none;z-index:1}
 .room-depth{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .room-wall{position:absolute;top:0;bottom:13%;width:6%;opacity:.6}
@@ -20,7 +20,12 @@
 .room-floor{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,rgba(15,10,7,.04),rgba(20,13,9,.22) 22%,rgba(12,9,7,.74)),radial-gradient(ellipse at 50% 0,rgba(255,191,111,.18),transparent 65%);mix-blend-mode:screen;opacity:.68}
 .room-floor:after{content:"";position:absolute;inset:8% 14% 18%;background:repeating-linear-gradient(180deg,rgba(255,212,153,.08) 0 1px,transparent 1px 13px);filter:blur(4px);opacity:.55}
 .scene-label{position:absolute;top:18px;left:20px;direction:ltr;color:rgba(255,245,230,.94);font:600 10px/1.2 Arial,sans-serif;letter-spacing:.24em;z-index:5;text-shadow:0 2px 15px #24150e;background:rgba(23,14,9,.58);border:1px solid rgba(244,212,168,.18);border-radius:999px;padding:8px 11px;box-shadow:0 5px 18px rgba(0,0,0,.2)}
-.gallery{position:absolute;inset:0;flex:none;min-height:0;margin:0;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:30.5% 27.5% 26.3%;gap:0;perspective:none;background:url(./images/shelf-wood.jpg?v=2) center top/100% 100% no-repeat}
+.gallery{position:absolute;inset:0;flex:none;min-height:0;margin:0;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:30.5% 27.5% 26.3%;gap:0;perspective:none;background:none}
+.shelf-img{position:absolute;left:0;width:100%;height:auto;pointer-events:none;user-select:none;z-index:0}
+.shelf-img.s1{top:calc(30.5% - 10px)}
+.shelf-img.s2{top:calc(58% - 10px)}
+.shelf-img.s3{top:calc(84.3% - 10px)}
+.gallery>.row{position:relative;z-index:1}
 .row{display:contents}
 .gallery:before{content:none}
 .shelf-space:before{display:none}.shelf-space{pointer-events:none}
@@ -36,11 +41,16 @@
 .plus{width:29px;height:29px;min-width:29px;font-size:21px}
 .bottom-nav{position:absolute;z-index:6;bottom:18px;left:50%;transform:translateX(-50%);height:54px;min-width:440px;padding:5px;border:1px solid rgba(255,240,218,.17);border-radius:18px;background:rgba(23,16,12,.86);backdrop-filter:blur(16px);display:flex;align-items:center;gap:4px;box-shadow:0 12px 34px rgba(0,0,0,.35)}
 .nav-btn{border:0;color:#d9cbb9;background:transparent;border-radius:13px;min-width:102px;height:42px;padding:0 15px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:12px;transition:.18s}.nav-btn.active,.nav-btn:hover{background:rgba(236,215,185,.15);color:#fff4e3}.nav-icon{width:18px;height:18px;display:block}.cart-count{display:grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:20px;background:#d7ad73;color:#291a0e;font:700 10px Arial,sans-serif}
- .workshop-page{position:absolute;inset:0;z-index:4;overflow:hidden;background-image:linear-gradient(180deg,rgba(27,14,6,.06),rgba(16,9,5,.16) 76%,rgba(12,8,6,.68)),url('./workshop-wall-v4.jpg');background-size:cover;background-position:center center;isolation:isolate}
+ .workshop-page{position:absolute;inset:0;z-index:4;overflow:hidden;background-image:linear-gradient(180deg,rgba(27,14,6,.06),rgba(16,9,5,.16) 76%,rgba(12,8,6,.68)),url('./images/wall-wood.png?v=3');background-size:cover;background-position:center center;isolation:isolate}
 .workshop-page:before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 13%,rgba(255,205,137,.21),transparent 39%),linear-gradient(180deg,rgba(24,12,6,.05),transparent 36%,rgba(9,6,4,.12))}.workshop-page>*{z-index:1}
 .workshop-page[hidden]{display:none}.workshop-title{position:absolute;top:max(20px,env(safe-area-inset-top));right:70px;z-index:2;margin:0;color:#fff3df;font-size:clamp(20px,3vw,30px);font-weight:700;text-shadow:0 2px 14px rgba(0,0,0,.55)}
 .workshop-subtitle{position:absolute;top:clamp(58px,10vh,92px);right:70px;z-index:2;margin:0;color:rgba(255,243,223,.82);font-size:12px;text-shadow:0 2px 12px rgba(0,0,0,.55)}
 .workshop-stage{position:absolute;inset:12% 3% 150px;display:grid;place-items:center}
+.ws-shelf{position:absolute;left:0;width:100%;height:auto;pointer-events:none;user-select:none;z-index:0;opacity:.95}
+.ws-shelf:nth-of-type(1){top:49.5%}
+.ws-shelf:nth-of-type(2){top:79%}
+.ws-shelf:nth-of-type(3){display:none}
+.workshop-wallet-wrap{position:relative;z-index:1}
 .workshop-wallet-wrap{position:relative;width:min(94vw,980px);aspect-ratio:980/385;filter:drop-shadow(0 24px 28px rgba(0,0,0,.48));isolation:isolate}
 .workshop-wallet-wrap>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .workshop-photo-clip{position:absolute;left:14.1%;top:34.8%;width:25.7%;height:39.5%;z-index:2;display:none;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 100%,26% 100%,26% 58%,0 58%);touch-action:none;cursor:grab}.workshop-photo-clip.visible{display:block}.workshop-photo-clip:active{cursor:grabbing}.workshop-photo-clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:center;user-select:none;pointer-events:none}
@@ -380,13 +390,13 @@
       <section class="feed-sect" id="sectWallets" aria-label="محافظ">
         <div class="feed-head"><h2 class="feed-title">محافظ</h2><span class="feed-count" id="walletCount">٦</span><span class="feed-line" aria-hidden="true"></span><button class="feed-arrow" id="feedArrow" type="button" aria-label="روح لقسم اكسسوارات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
         <section class="gallery" id="gallery" aria-label="المحافظ">
-          <div class="row row-a" id="rowA"></div><div class="row row-b" id="rowB"></div><div class="row row-c" id="rowC"></div>
+          <div class="row row-a" id="rowA"></div><div class="row row-b" id="rowB"></div><div class="row row-c" id="rowC"></div><img class="shelf-img s1" src="./images/shelf-1.png?v=3" alt="" aria-hidden="true" draggable="false"><img class="shelf-img s2" src="./images/shelf-2.png?v=3" alt="" aria-hidden="true" draggable="false"><img class="shelf-img s3" src="./images/shelf-3.png?v=3" alt="" aria-hidden="true" draggable="false">
         </section>
       </section>
       <section class="feed-sect" id="sectAccess" aria-label="اكسسوارات">
         <div class="feed-head"><h2 class="feed-title">اكسسوارات</h2><span class="feed-count" id="accessCount">٠</span><span class="feed-line" aria-hidden="true"></span></div>
         <section class="gallery" id="accGallery" aria-label="الإكسسوارات">
-          <div class="row row-a" id="rowAcc"></div><div class="row row-b" id="rowAccB"></div><div class="row row-c" id="rowAccC"></div>
+          <div class="row row-a" id="rowAcc"></div><div class="row row-b" id="rowAccB"></div><div class="row row-c" id="rowAccC"></div><img class="shelf-img s1" src="./images/shelf-1.png?v=3" alt="" aria-hidden="true" draggable="false"><img class="shelf-img s2" src="./images/shelf-2.png?v=3" alt="" aria-hidden="true" draggable="false"><img class="shelf-img s3" src="./images/shelf-3.png?v=3" alt="" aria-hidden="true" draggable="false">
         </section>
       </section>
     </div>
@@ -394,7 +404,7 @@
     <section class="workshop-page" id="workshopPage" aria-label="الورشة" hidden>
       <h1 class="workshop-title">الورشة</h1><p class="workshop-subtitle">اختَر اللون من زر البحث فوق. اضغط الصورة لتبديلها، واسحب أو كبّر لضبطها.</p><div class="workshop-menu"><button id="workshopMenuToggle" class="workshop-menu-toggle" type="button" aria-label="خيارات الورشة" aria-expanded="false">⋮</button><div id="workshopMenuItems" class="workshop-menu-items" hidden><button class="workshop-menu-item" id="shareWorkshopPhoto" type="button">شارك التصميم</button><button class="workshop-menu-item" id="saveWorkshopPhoto" type="button">حفظ معاينة الصورة</button></div></div>
       <button class="ws-search" id="wsSearchBtn" type="button" aria-haspopup="dialog" aria-controls="wsSheetLayer"><svg class="ws-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m19.6 19.6-4.4-4.4"/></svg><span>ابحث عن محفظة</span></button>
-      <div class="workshop-stage"><div class="workshop-wallet-wrap"><img id="workshopWallet" class="workshop-wallet" src="./custom-base-white-v3.png" alt="محفظة SANDOS مفتوحة" draggable="false"><div class="workshop-photo-clip" id="workshopPhotoClip" tabindex="0" role="button" aria-label="اضغط لاختيار صورة أخرى، أو اسحب وكبّر لضبط الصورة"><img id="workshopPhoto" alt="صورتك داخل نافذة المحفظة" draggable="false"></div><button class="workshop-reset" id="workshopResetPhoto" type="button" aria-label="إعادة ضبط موضع الصورة" title="إعادة ضبط القص">↺</button><button class="workshop-window-trigger" id="workshopWindowTrigger" type="button" aria-label="اضغط لإضافة صورة"><span class="workshop-plus" aria-hidden="true">+</span></button></div></div>
+      <div class="workshop-stage"><img class="ws-shelf" src="./images/shelf-1.png?v=3" alt="" aria-hidden="true" draggable="false"><img class="ws-shelf" src="./images/shelf-2.png?v=3" alt="" aria-hidden="true" draggable="false"><img class="ws-shelf" src="./images/shelf-3.png?v=3" alt="" aria-hidden="true" draggable="false"><div class="workshop-wallet-wrap"><img id="workshopWallet" class="workshop-wallet" src="./custom-base-white-v3.png" alt="محفظة SANDOS مفتوحة" draggable="false"><div class="workshop-photo-clip" id="workshopPhotoClip" tabindex="0" role="button" aria-label="اضغط لاختيار صورة أخرى، أو اسحب وكبّر لضبط الصورة"><img id="workshopPhoto" alt="صورتك داخل نافذة المحفظة" draggable="false"></div><button class="workshop-reset" id="workshopResetPhoto" type="button" aria-label="إعادة ضبط موضع الصورة" title="إعادة ضبط القص">↺</button><button class="workshop-window-trigger" id="workshopWindowTrigger" type="button" aria-label="اضغط لإضافة صورة"><span class="workshop-plus" aria-hidden="true">+</span></button></div></div>
       <div class="workshop-controls"><div class="workshop-actions"><button id="workshopAddToCart" class="workshop-action workshop-action-cart hfx-gold" type="button">أضف للسلة</button><button id="workshopBuyNow" class="workshop-action workshop-action-buy hfx-light" type="button">اشتري الآن</button></div><div class="workshop-tools"><input id="workshopPhotoInput" type="file" accept="image/*" hidden></div></div>
     </section>
     <section class="wheel-page" id="wheelPage" aria-label="عجلة الحظ" hidden>
